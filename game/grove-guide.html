@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>格兰之森　·　鬼剑士 1—18 级实录</title>
+<style>
+:root{--kai:"STKaiti","KaiTi","楷体",serif;--ink:#120e10;--paper:#fff0ca;--brass:#b48048;--pale:#d5b794;--wood:url({{wood}});--shadow:0 1px 3px #000}
+*{box-sizing:border-box}
+html{background:var(--ink);scroll-behavior:smooth}body{margin:0;color:#f2ddc2;font:15px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;background:linear-gradient(180deg,#0f0a1190,#140f0df2 97vh,#170f0f),url({{back}}) 50% top / 100% auto no-repeat fixed}
+button,a{font:inherit;color:inherit}button{cursor:pointer;text-align:left;background:none;border:0;padding:0}a{text-underline-offset:4px}button:focus-visible,a:focus-visible{outline:2px solid #ffdd8d;outline-offset:3px}button:hover,a:hover{color:#fff5b8}img{max-width:100%;height:auto}
+header,main,footer{width:min(1520px,95.6%);margin:auto}
+header{display:flex;align-items:center;gap:24px;min-height:104px;padding:11px 0 14px}
+.brand{width:143px;filter:drop-shadow(1px 2px 6px #050208)}
+h1,h2,h3,p{margin:0;font-weight:normal}h1,h2,h3{color:var(--paper);font:700 27px/1.4 var(--kai);text-shadow:var(--shadow)}
+h1{font-size:33px;letter-spacing:4px}header p{color:#f1d6aa;font-size:13px;text-shadow:var(--shadow);letter-spacing:2px}header nav{margin-left:auto;display:flex;align-items:center;gap:24px;text-shadow:var(--shadow)}header nav a{text-decoration:none}
+.start{background:radial-gradient(ellipse at center,#ca511e 0,#962b10 59%,#581215),var(--wood);padding:9px 31px;color:#fff3b8;font:700 22px/1.4 var(--kai);letter-spacing:3px;text-decoration:none;text-align:center;box-shadow:inset 0 0 0 1px #4c1b10,inset 0 0 0 2px #e1814080,inset 0 8px 19px #ffba624d,0 0 0 2px #241010,0 6px 15px #09000696;border:2px solid #ebbe70;text-shadow:1px 2px 3px #510608}
+.start:hover{filter:brightness(1.18)}
+.watch,.case{position:relative;isolation:isolate;padding:16px;background:#211511;box-shadow:0 2px 0 2px #120908,0 10px 39px #080408b3,inset 0 0 0 2px #462c20,inset 0 0 0 3px #896346,inset 0 1px 0 5px #170b0c;border:1px solid #d2ac73}
+.watch:before,.case:before{content:"";position:absolute;inset:4px;z-index:-1;background:linear-gradient(#321e13c2,#180f0eca),var(--wood) 0 0/336px;box-shadow:inset 0 0 18px #090303}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) min(25%,324px);gap:16px;scroll-margin-top:18px}
+.stage{align-self:center;box-shadow:0 0 0 1px #916b43,0 0 0 4px #110a0a;min-width:0;background:#0c0809}
+#movie{display:block;width:100%;aspect-ratio:16/9;outline:0;background:#060408;object-fit:contain;cursor:pointer}
+.modes,.heading{display:flex;align-items:center;height:47px;background:linear-gradient(#513222e8,#2d1a15d9),var(--wood);box-shadow:inset 0 -1px #806345}
+.modes button{flex:none;width:min(21%,155px);height:100%;text-align:center;letter-spacing:1px;border-right:1px solid #926446;font:bold 17px var(--kai);color:#dbc3a0}
+.modes [aria-pressed=true]{box-shadow:inset 0 -3px #ffc96b,inset 0 0 25px #d26226a1;background:#712e1d;color:#fff5b5}
+.modes span{margin-left:auto;padding-right:16px;color:#d6b594;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deck{min-width:0;position:relative}.list{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(135deg,#281b18,#171115);box-shadow:0 0 0 1px #7c563b,0 0 0 4px #0f0708}
+.heading{height:47px;flex:none;justify-content:space-between;padding:0 15px}.heading h2{font-size:21px}.heading small{color:#caa77e}
+.chapters{overflow:auto;scrollbar-color:#9a6e41 #1c0d0b;scrollbar-width:thin;padding:7px}
+.chapters button,.ost button{display:flex;width:100%;align-items:center;gap:14px;padding:5px 9px;line-height:1.3;border:1px solid transparent}
+.chapters button{font-size:14px;min-height:28px}
+.chapters time,.ost time{font:13px Georgia,serif;color:#c69c69;letter-spacing:.6px;font-variant-numeric:tabular-nums}
+.chapters button:hover,.ost button:hover,.chapters button.here{background:#492f20;color:#ffe699;border-color:#85522a}.chapters button.here time{color:#ffdd7a}
+.hunt{display:flex;align-items:center;gap:6px;margin:6px 0;padding:4px 0;border-top:1px solid #50382a}
+.hunt img{flex:none;width:43px;height:57px;object-fit:contain;filter:drop-shadow(1px 1px 2px black)}
+.hunt div{flex:auto}.hunt button{padding:4px 5px;gap:9px}.hunt .route{color:#f7d791}.hunt .boss span{color:#f1ad99}
+.ledge{display:flex;justify-content:space-between;align-items:center;padding:13px 5px 2px;gap:16px;color:#d9bda3;font-size:14px}.ledge a{flex:none}
+.case{margin-top:29px;padding:26px 29px}.case h2{font-size:25px;margin-bottom:15px;display:flex;align-items:center;gap:18px}.case h2:after{content:"";height:1px;background:linear-gradient(90deg,#926338,#dfb86a44);flex:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.case p{margin:7px 0 14px}.case b{color:#ffdc8a;font-weight:500}
+.binds{display:grid;gap:1px;background:#7350306e;border:1px solid #5e4126}.binds div{display:flex;gap:17px;align-items:center;background:#1c1213;padding:6px 12px}.binds kbd{color:#ffdb97;min-width:9.35em;letter-spacing:1px;font:bold 14px Georgia,serif}
+.passage{display:grid;gap:11px;align-content:start}.passage h3{font-size:20px}.passage p{margin:0 0 9px;color:#e4ceb6}
+.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 12px}.shot{border:1px solid #835c39;background:#1b1213;box-shadow:0 0 0 2px #150a09}.shot:hover{border-color:#e8bf7b}.shot img{display:block}.shot span{display:block;padding:6px 8px;font-size:14px;text-align:center}
+.ost{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 27px}.ost button{border-bottom:1px solid #75513369}.ost b{flex:auto}.ost span{color:#b9d3c6;font:14px/1.4 Georgia,serif}
+small,.hint{font-size:13px;color:#bea48d}.fine{margin-top:17px;font-size:13px;color:#cfaf90}footer{padding:24px 2px 41px;display:flex;gap:25px;color:#b69b82;font-size:14px;align-items:center}footer .start{margin-left:auto}
+@media(max-width:1120px){.watch{grid-template-columns:minmax(0,1fr) 256px}.gallery{grid-template-columns:repeat(3,1fr)}.heading small{display:none}.modes button{width:26%}.modes span{font-size:12px}header nav{gap:14px}}
+@media(max-width:890px){.watch,.two,.ost{grid-template-columns:1fr}.list{position:relative}.chapters{max-height:275px}.deck{margin-top:4px}.gallery{grid-template-columns:repeat(2,1fr)}.case{padding:20px 18px}header nav a:not(.start),.brand{display:none}.modes span{display:none}.modes button{width:33.333%;font-size:15px}.ledge{flex-wrap:wrap;gap:4px}footer{flex-wrap:wrap}header .start{padding:9px 17px}h1{font-size:27px}.chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.binds kbd{min-width:7.5em}}
+@media(max-width:570px){.chapters{display:block}.case,.watch{padding:11px}.case{padding-top:18px}.brand{display:none}.start{letter-spacing:0;font-size:19px}header nav .start{padding:8px 10px}header{gap:4px;min-height:85px}header p{font-size:12px;letter-spacing:0}.ost button{gap:7px;padding:6px 0}.ost span{font-size:12px}.ost time{font-size:11px}.ost b{font-size:14px}.case h2{font-size:22px}.binds div{padding:8px;gap:6px}.binds kbd{font-size:12px}.binds span{font-size:14px}}
+.saves{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.saves select,.saves a{color:#ffeab4;background:linear-gradient(#422b21,#211414);border:1px solid #966f4a;padding:9px 13px;line-height:1.2;color-scheme:dark;font:15px/1.35 "Microsoft YaHei",sans-serif;max-width:100%;cursor:pointer}.saves a{background:linear-gradient(#ae541e,#702112);text-decoration:none;letter-spacing:1px;border-color:#c68443}.saves a:hover{color:white;background:#9a3216}.saves span{font-size:14px;color:#edc998;flex:1;min-width:min(315px,100%)}
+.model-nav{display:flex;align-items:center;gap:7px;margin:0 0 15px}.model-nav button,.model-nav select{padding:0 14px;height:37px;background:linear-gradient(#382524,#211516);border:1px solid #795334;color:#f6d49b;font-size:22px;text-align:center;border-radius:2px}.model-nav button:hover{background:#69341b;color:#ffe9a4}.model-nav select{font-size:16px;width:214px;text-align:left;cursor:pointer;color-scheme:dark;font-family:inherit}.model-nav .chapter-link{font-size:14px;margin-left:auto}.model-nav #count{font:15px Georgia;color:#cfba94;margin-left:10px}
+.pair{display:grid;grid-template-columns:minmax(210px,25fr) minmax(0,75fr);gap:14px}.plate{margin:0;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(ellipse at center,#634639,#241515 76%);border:1px solid #815331;overflow:hidden;isolation:isolate}.plate figcaption{display:block;position:absolute;bottom:0;width:100%;text-align:center;font:15px/2.45 var(--kai);text-shadow:0 1px 3px #100700;color:#ffe0a7;background:linear-gradient(transparent,#160c0fed);letter-spacing:2px}
+#ref{position:absolute;width:100%;height:90%;object-fit:contain;filter:drop-shadow(1px 2px 6px #160e06);top:3%}#ref.pixel{image-rendering:pixelated;width:78%;height:64%;top:16%}
+#render{aspect-ratio:2.58;display:flex;align-items:center;justify-content:center;gap:1px;background:#180e11;width:100%}#render img{min-width:0;height:100%;width:100%;object-fit:contain;flex:1}#render.heroes img{object-fit:cover;object-position:50% 33%;width:33%}#tip{color:#ecd1ad;font-size:15px}#origin{overflow-wrap:anywhere;font:13px/1.65 Consolas,monospace}
+@media(max-width:760px){.pair{gap:6px;grid-template-columns:1fr}.plate:first-child{height:195px}#render{aspect-ratio:2.26}#render.heroes{aspect-ratio:2.72}.plate figcaption{font-size:13px;line-height:2;letter-spacing:1px}.model-nav{gap:5px}.model-nav button,.model-nav select{padding:0 7px}.model-nav select{width:152px;font-size:14px}.model-nav #count{display:none}.model-nav .chapter-link{font-size:13px}#tip{font-size:14px}}
+@media(max-width:370px){.model-nav select{width:136px}.model-nav{flex-wrap:wrap}.model-nav .chapter-link{padding:0 2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[hidden]{display:none!important}#skills button{padding:5px 13px;gap:14px;min-height:32px}#skills kbd{color:#f9cf85;text-align:center;background:#160f11;border:1px solid #7f5c43;box-shadow:0 1px 2px #000;border-radius:3px;min-width:25px;font:bold 15px/1.45 Georgia,serif}#skills .heading-skill{border-bottom:1px solid #73503a;font:bold 18px var(--kai);color:#edce88;padding-top:10px;padding-bottom:8px}#skills .heading-skill kbd{color:#d89861;border:0;box-shadow:none;background:none}#skills div+div .heading-skill{color:#f39979}#skills button.here kbd{color:#fff8cc;background:#8a3b13}
+</style>
+<body>
+<header><img class="brand" src="{{crest}}" alt="归风战记"><div><h1>格兰之森</h1><p>鬼剑士　1—18 级 · 八座地下城</p></div>
+<nav><a href="#start">操作</a><a href="#models">模型</a><a href="#practice">试打</a><a href="#album">实景</a><a href="#songs">原曲</a><a class="start" href="{{game}}">进入游戏</a></nav></header>
+<main>
+<section class="watch" id="watch">
+<div class="stage"><div class="modes"><button type="button" data-which="0" aria-pressed="true">实机预告</button><button type="button" data-which="1" aria-pressed="false">完整实录</button><button type="button" data-which="2" aria-pressed="false">转职试招</button><span id="cue">第三人称 · 游戏原声</span></div>
+<video id="movie" controls playsinline preload="metadata" poster="{{poster}}" aria-label="格兰之森实机回放">请在浏览器里观看录制。</video></div>
+<aside class="deck"><div class="list"><div class="heading"><h2>冒险路线</h2><small>点击跳转</small></div><div class="chapters" id="routes">{{lead}}{{hunts}}{{tail}}</div><div class="chapters" id="skills" hidden>{{training}}</div></div></aside></section>
+<div class="ledge"><span id="status">完整实录 {{length}}　从登录到转职。点地图看进图，点领主看战斗。</span><a id="source" href="格兰之森-鬼剑士实录.mp4">单独打开完整实录 ↗</a></div>
+<section id="start" class="case"><h2>出发之前</h2>
+<div class="two"><article class="passage">
+<h3>01　第一次踏上防线</h3>
+<p>点「进入游戏」打开单文件，等登录画面出现。点左下角播放登录曲，登录后选一个空角色位，创建鬼剑士。用「进入游戏」从赛丽亚的房间起步，跟着黄色叹号去找林纳斯。</p>
+<h3>02　接住第三刀</h3>
+<p>按住 <b>X</b> 打出第三刀，敌人浮空时接 <b>Z</b> 上挑。学会鬼斩后，用 <b>Q</b> 收拢身边的敌人，接 <b>E</b> 三段斩穿过去。打断领主的黄色架势条，抓住硬直用重招。</p>
+<h3>03　从幽暗密林打到暗黑雷鸣废墟</h3>
+<p>通关翻牌后点 <b>下一站</b>。新路线和原有委托分开记录。击败盗尸者骨狱息，升至 18 级，翻牌后点 <b>前往转职</b>，可以选剑魂或狂战士。停在选图页也能转职。想保留两条路，先在暂停菜单导出存档。</p></article>
+<article><div class="binds">{{keys}}</div><p class="hint">上表按默认键位。按 P 打开冒险手记，在「格兰之森」页旋转模型、慢放招式。按 1 或 2 喝药，按 3 使用回城道具。</p>
+<p class="hint">默认第三人称背后视角。鼠标转向，滚轮调距离。F3 申请锁定，Esc 释放，F4 可切到右键拖动。内置预览若限制锁定，在独立 Chrome 或 Edge 中打开同一文件。V 切换怀旧视角。</p></article></div>
+</section>
+<section class="case" id="practice"><h2>从喜欢的那一战开始</h2>
+<div class="saves"><select id="saveList" aria-label="选择试玩存档">{{picks}}</select><a id="give" download>下载试玩存档</a><span id="saveTip" aria-live="polite"></span></div>
+<p class="fine">这些是另一次通关留下的测试档，和录像中的等级、掉落可能略有不同。下载后打开游戏，在登录页点「导入存档」，或在选人页找空位点「导入档案」，选择下载的 JSON 文件。导入会占用一个空角色位，现有角色不受影响。想亲自走完全程，直接新建角色即可。</p></section>
+<section class="case" id="models"><h2>原画与三维模型</h2>
+<div class="model-nav"><button type="button" aria-label="上一位" id="prev">‹</button><select id="subject" aria-label="切换角色和魔物">{{options}}</select><button type="button" aria-label="下一位" id="next">›</button><span id="count" aria-live="polite"></span><button type="button" class="chapter-link" id="locate">看实录 ↗</button></div>
+<div class="pair"><figure class="plate"><img id="ref" alt=""><figcaption>素材原帧</figcaption></figure><figure class="plate"><div id="render"></div><figcaption id="caption">游戏模型</figcaption></figure></div>
+<p id="tip"></p><p class="fine" id="origin"></p>
+<p class="fine">原帧来自你提供的 ImagePacks2。三维对照图在模型检查时截取，可切换鬼剑士、两种转职、八位领主和十五种沿途魔物。完整实录走剑魂路线。「转职试招」单独录了剑魂与狂战士在练功坪的普攻和技能。</p></section>
+<section class="case" id="album"><h2>旅途相册</h2><div class="gallery">{{gallery}}</div><p class="fine">这些画面截自同一次游玩。点击照片可跳到实录里的对应时刻。</p></section>
+<section class="case" id="songs"><h2>沿路的音乐</h2><div class="ost">{{music}}</div>
+<p class="fine">点曲目回到相应场景。原曲来自你提供的 Music 文件夹。密林、雷鸣废墟、冰霜与墓园的领主战共用 mirkwood_boss.ogg，格拉卡和烈焰格拉卡共用 grakkarak_new_boss.ogg。素材年代混合，部分曲目由听辨选配。</p>
+<p class="fine">想换曲或导入素材，在登录页点「素材导入」。游戏已内置本次选用的音乐、音效和图像。原始文件夹只在重新构建或自选替换时需要。</p></section>
+<footer><a href="格兰之森-素材接入清单.csv" download>查看素材清单</a><a href="格兰之森-核验记录.md">核验记录</a><a href="格兰之森-游戏工程.zip" download>游戏工程</a><a href="{{game}}" class="start">进入游戏</a></footer>
+</main>
+<script>
+const films={{path}},video=document.getElementById('movie'),cue=document.getElementById('cue'),buttons=[...document.querySelectorAll('[data-which]')],links=[...document.querySelectorAll('.chapters button[data-at]')]
+const drills=[...document.querySelectorAll('[data-skill]')],routes=document.getElementById('routes'),skills=document.getElementById('skills')
+let sel=0,chosen,sequence=0
+const clock=v=>String(Math.max(0,v/60|0)).padStart(2,'0')+':'+String(Math.max(0,v%60|0)).padStart(2,'0')
+function refresh(){
+ const next=sel===2&&drills.length?drills.filter(q=>+q.dataset.skill<=video.currentTime+.045).at(-1)||drills[0]:sel===1?links.filter(q=>+q.dataset.at<=video.currentTime+.08).at(-1)||links[0]:null
+ if(chosen!==next){
+  chosen?.classList.remove('here');next?.classList.add('here')
+  chosen=next
+  if(next){
+   const panel=next.closest('.chapters'),node=next.getBoundingClientRect(),frame=panel.getBoundingClientRect()
+   if(!panel.matches(':hover')&&(node.top<frame.top||node.bottom>frame.bottom))panel.scrollTop+=node.top-frame.top-36
+  }
+ }
+ cue.innerText=sel===2?(next?next.lastElementChild.textContent:'剑魂与狂战士')+'　'+clock(video.currentTime):sel===1?(next?.lastElementChild.textContent||'完整实录')+'　'+clock(video.currentTime)+' / {{length}}':'第三人称 · 游戏原声'
+}
+async function jump(index,at,scroll){
+ if(index===sel&&at==null&&video.readyState<1)return video.play().catch(()=>{})
+ const no=++sequence
+ const practicing=index===2&&drills.length>0
+ routes.hidden=practicing;skills.hidden=!practicing
+ document.querySelector('.heading h2').textContent=practicing?'两种转职 · 招式':'冒险路线'
+ if(sel!==index||!video.getAttribute('src')){
+  sel=index;video.src=films[index];video.load()
+ }
+ for(const el of buttons)el.setAttribute('aria-pressed',String(+el.dataset.which===sel))
+ if(scroll)document.getElementById('watch').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'})
+ try{
+  if(at!=null){
+   if(video.readyState>=1)video.currentTime=at
+   else video.addEventListener('loadedmetadata',()=>{if(no===sequence)video.currentTime=at},{once:true})
+  }
+  refresh()
+  await video.play()
+ }catch(e){if(no===sequence&&e.name!=='AbortError')cue.textContent='请点击视频播放'}
+}
+for(const el of buttons)el.onclick=()=>jump(+el.dataset.which,null,false)
+for(const el of drills)el.onclick=()=>jump(2,+el.dataset.skill,false)
+for(const el of document.querySelectorAll('[data-at]'))el.onclick=()=>jump(1,+el.dataset.at,true)
+const scenes={{scenes}}
+const deck={{models}},byId=k=>document.getElementById(k),select=byId('subject'),render=byId('render'),source=byId('ref')
+function showModel(index){
+ const i=(index+deck.length)%deck.length,d=deck[i]
+ select.value=String(i)
+ byId('count').textContent=String(i+1).padStart(2,'0')+' / '+deck.length
+ source.src=d.src
+ source.alt=d.name+'的原始画面'
+ source.className=i>=3?'pixel':''
+ byId('caption').textContent=i<3?'正面 · 背面 · 近景':'正面 · 侧面 · 背面 · 起手'
+ byId('origin').textContent=d.pack+'　·　记录 '+d.entry+'　·　帧 '+d.frame
+ byId('tip').textContent=d.hint
+ render.className=i<3?'heroes':''
+ render.replaceChildren(...d.strip.map((s,n)=>{const img=document.createElement('img');img.src=s;img.alt=d.name+(i<3?['正面','背面','近景'][n]:'模型与起手动作');return img}))
+ const target=i===0?'stance':i===1?'soul':i===2?'red':i===3?'boss':i<11?'boss-'+(i-3):'book'
+ byId('locate').textContent=i===2?'看转职选项 ↗':i>=11?'看图鉴 ↗':'看实录 ↗'
+ byId('locate').onclick=()=>jump(1,scenes[target],true)
+}
+byId('prev').onclick=()=>showModel(+select.value-1)
+byId('next').onclick=()=>showModel(+select.value+1)
+select.onchange=()=>showModel(+select.value)
+showModel(0)
+const checkpoints={{saves}},pick=byId('saveList'),give=byId('give')
+function changeSave(){
+ const a=checkpoints[+pick.value]
+ give.href=a.src;give.download=a.name
+ byId('saveTip').textContent=a.hint
+}
+pick.onchange=changeSave
+changeSave()
+
+video.src=films[0]
+video.ontimeupdate=refresh
+video.onerror=()=>{document.getElementById('status').innerText='请把本页和三个 MP4 放在同一文件夹，或单独打开完整实录。'}
+</script></body></html>

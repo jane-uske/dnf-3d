@@ -1,0 +1,120 @@
+import {openGame} from './test.mjs'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+const {page,browser,errors,shot}=await openGame({width:+process.env.W||1512,height:+process.env.H||851})
+const tag=process.argv[2]||'innQA'
+const wait=t=>page.waitForTimeout(t),key=async(k,n=186)=>{await page.keyboard.press(k);await wait(n)}
+const click=async(op,n=168)=>{await page.locator('[data-do="'+op+'"]').last().click({timeout:6100});await wait(n)}
+const pic=name=>shot(tag+'-'+name)
+const ready=()=>page.waitForFunction(()=>window.ready,null,{timeout:39000})
+const state=()=>page.evaluate(()=>({side:app.lens.side,code:app.modal,hero:app.p?.name,room:app.c?.lodge?.lodge,where:app.c?.sector,drawer:app.p?.safe?.length,loose:app.p?.bag.length,gold:app.p?.gold,lv:app.p?.safeLv,position:[app.a?.x,app.a?.z,app.a?.yaw],dist:app.lens.dist,yaw:app.lens.yaw,focus:app.c?.nearby?.type,stage:app.p?.main,timing:app.c?.lodge?.spent}))
+const behind=async label=>{
+ const v=await page.evaluate(()=>{
+  const {a,lens,view}=app,c=view.camera.position,cam=Math.atan2(c.x-a.x,c.z-a.z)
+  return {yaw:Math.cos(lens.yaw-a.yaw),alignment:Math.cos(cam-a.yaw),lateral:Math.sin(cam-a.yaw),d:Math.hypot(c.x-a.x,c.z-a.z)}
+ })
+ console.log(label,v)
+ assert.ok(v.yaw<-.999&&v.alignment<-.973,label+' must look forward from behind')
+}
+const escape=()=>key('Escape',200)
+const drag=async(from,to)=>{
+ const pt=async q=>{const v=await page.locator(q).first().boundingBox();return [v.x+v.width*.5,v.y+v.height*.5]}
+ const src=await pt('[data-drawer="'+from+'"] button[data-piece]'),dst=await pt('[data-drawer="'+to+'"] .bag-grid')
+ await page.mouse.move(...src);await page.mouse.down()
+ await page.mouse.move(...dst,{steps:14})
+ assert.ok(await page.locator('.floating-kit').count())
+ await page.mouse.up();await wait(232)
+ assert.equal(await page.locator('.floating-kit').count(),0)
+}
+const verifyScreen=async where=>{
+ const r=await page.evaluate(()=>[...document.querySelectorAll('#modal button:not(:disabled),.inn-shortcuts button')].filter(e=>e.offsetWidth&&(!app.modal||e.closest('#modal'))&&!e.closest('.mail-rows')).map(q=>{
+ const r=q.getBoundingClientRect()
+ let x=(r.left+r.right)*.5,y=(r.top+r.bottom)*.5
+ return !q.contains(document.elementFromPoint(x,y))||x<0||x>innerWidth||y<0||y>innerHeight?q.dataset.do:null
+ }).filter(Boolean))
+ assert.deepEqual(r,[],where)
+}
+const title=async()=>{await escape();await click('title',433);assert.equal(await page.evaluate(()=>app.page),'title')}
+const next=async i=>{await click('slots',429);await click('slot:'+i,300)}
+try{
+ await ready()
+ await key('Enter',414)
+ await page.locator('#nick').fill('归桥');await key('Enter',2959)
+ assert.equal((await state()).hero,'归桥')
+ assert.equal((await state()).focus,'npc')
+ await pic('start');await behind('entrance');await verifyScreen('arrival')
+ await key('v',507)
+ assert.equal((await state()).side,true)
+ await pic('optional')
+ await page.reload();await ready();await click('start',1014)
+ assert.equal((await state()).side,true)
+ await key('v',615);await behind('toggle')
+ await page.mouse.move(489,286);await page.mouse.down({button:'right'})
+ await page.mouse.move(842,310,{steps:16});await page.mouse.up({button:'right'})
+ await page.mouse.wheel(0,-245);await wait(373)
+ assert.ok(Math.abs((await state()).yaw-(await state()).position[2]+Math.PI)>1.22)
+ await pic('orbit')
+ await page.reload();await ready();await click('start',771);await behind('continue')
+ await key('m');assert.equal((await state()).code,'lodge')
+ await verifyScreen('counter')
+ await click('window:inbox');await verifyScreen('letters');await pic('first')
+ await click('collect');await key('Enter')
+ assert.equal((await state()).loose,1)
+ await escape();await click('window:strongbox');await verifyScreen('chest')
+ await drag('bag','safe')
+ assert.equal((await state()).drawer,1)
+ await key('Enter')
+ assert.equal((await state()).loose,1)
+ await page.locator('[data-drawer="bag"] [data-piece]').dblclick();await wait(267)
+ assert.equal((await state()).drawer,1)
+ await click('raise');await click('raise')
+ assert.equal((await state()).lv,1)
+ await pic('safe')
+ await escape();await click('room:decor',2749)
+ assert.equal((await state()).where,'炉边小屋')
+ await pic('timber')
+ await key('m');await click('rest',1896);await pic('night')
+ assert.equal((await state()).gold,40)
+ await key('F8',469)
+ await pic('portrait')
+ await escape()
+ assert.equal((await state()).room,true)
+ await escape()
+ const file=page.waitForEvent('download')
+ await click('export');await (await file).saveAs('../testing/'+tag+'.json')
+ const p=JSON.parse(fs.readFileSync('../testing/'+tag+'.json','utf8')).file
+ assert.equal(p.innStyle,1);assert.ok(p.lodge);assert.equal(p.safe.length,1)
+ await click('title',332);await next(1)
+ await click('class:2');await page.locator('#nick').fill('星船')
+ await click('arrival',2965);await behind('second gunner')
+ await click('desk:inbox');await click('collect');await click('window:parcel')
+ await verifyScreen('compose')
+ await page.locator('#parcel-body').fill('迟到的信，记得给我留个位置。<br> & "')
+ await page.locator('#parcel-gold').fill('21')
+ await click('attach:3')
+ await escape();await click('keep')
+ await pic('send')
+ await click('send');await click('send')
+ assert.equal((await state()).code,'inbox')
+ assert.equal((await state()).gold,89);assert.equal((await state()).loose,0)
+ await escape();await title();await next(0);await wait(1381)
+ await click('desk:inbox')
+ await pic('received')
+ assert.ok((await page.locator('.mail-paper').innerText()).includes('<br>'))
+ await click('collect');assert.equal((await state()).gold,61);assert.equal((await state()).loose,1)
+ await escape();await click('desk:strongbox')
+ await drag('safe','bag')
+ assert.equal((await state()).loose,2);assert.equal((await state()).drawer,0)
+ await escape();await key('m');await click('room:decor')
+ await key('f')
+ assert.equal((await state()).code,'talk')
+ await click('skip');await key('1',279);assert.equal((await state()).stage,1)
+ await page.keyboard.down('s')
+ await page.waitForFunction(()=>!app.c.lodge,null,{timeout:2102})
+ await page.keyboard.up('s');await wait(2228);await pic('exit')
+ assert.ok(!((await state()).room))
+ await title()
+ await click('start',2924);await behind('open world')
+ console.log('PASS inn entrance, legacy camera switch, free rotation, wheel, reload, locker drag, double click, upgrade, export, decor, sleep, photo, shared mail, passage to town',await state())
+ assert.deepEqual(errors,[])
+}catch(e){console.error(await state());await pic('fail');throw e}finally{await browser.close()}

@@ -1,0 +1,39 @@
+{
+  "name": "windward",
+  "private": true,
+  "version": "1.3.0",
+  "type": "module",
+  "scripts": {
+    "build": "node release.mjs",
+    "dev": "node build.mjs",
+    "lint": "eslint src",
+    "test": "node catalog-test.mjs && node parcel-test.mjs && node warning-test.mjs && node throws-test.mjs && node rush-test.mjs && node rush-frame.mjs && node curio-test.mjs && node tide-test.mjs && node air-scan.mjs && node sky-test.mjs && node gym-logic.mjs && node window-test.mjs && node wake-cancel.mjs && node wake-restore.mjs",
+    "test:opening": "node build.mjs && node local-journey.mjs",
+    "test:media": "node local-library-check.mjs && node build.mjs && node local-journey.mjs",
+    "test:journey": "node journey-engine.mjs 01 02 11 12 21 22 31 32 41 42",
+    "test:offline": "node offline.mjs dist/归风战记.html",
+    "test:story": "node build.mjs && node script-test.mjs",
+    "test:combat": "node build.mjs && node rush-input.mjs && node aim-test.mjs && node lock-test.mjs",
+    "test:inn": "node build.mjs && node locker-stress.mjs && node inn-test.mjs && node shelf-test.mjs",
+    "handbook": "node handbook.mjs",
+    "test:library": "node local-library-check.mjs",
+    "test:live": "node local-live.mjs",
+    "test:grove": "node grove-test.mjs && node grove-saves.mjs",
+    "test:league": "node grove-journey.mjs",
+    "test:cards": "node grove-cards-test.mjs",
+    "test:images": "node grove-audit.mjs",
+    "test:raid": "node build.mjs && node wake-raid.mjs",
+    "test:album": "node build.mjs && node local-media.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "esbuild": "0.25.10",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
+    "playwright-core": "1.56.1",
+    "sharp": "0.34.3"
+  }
+}

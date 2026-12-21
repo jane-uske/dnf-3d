@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>归风战记 · 天黑前就回来</title>
+<meta name="theme-color" content="#090916">
+<style>
+:root{color-scheme:dark;--cream:#fff1cc;--gold:#ffd486;--soft:#ccbdac;--line:#e7b76159}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-content:center;color:var(--cream);font:16px/1.4 "Microsoft YaHei UI","PingFang SC",sans-serif;background:#090916;isolation:isolate}
+body:before{content:"";inset:0;position:fixed;z-index:-2;background:linear-gradient(180deg,#0c0e20ba,#0c0c1e8a 53%,#0b0b1aef),url("BACKDROP") 50% 45%/cover no-repeat}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 36%,#0604119c 100%);pointer-events:none}
+[hidden]{display:none!important}
+a,button{font:inherit;color:inherit;text-decoration:none}
+button{cursor:pointer;border:0;padding:0;background:none}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid white;outline-offset:4px}
+main{--height:calc(100vh - 174px);--height:calc(100svh - 174px);width:min(1560px,94vw,max(820px,calc(var(--height)*16/9)));margin:12px auto 16px}
+header,footer,.choice,.iconlink,.enter,.mark,.banner,.watch,.actions{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:18px}
+header{padding:0 2px 15px;min-height:56px}
+footer{padding-top:18px}
+.mark{font-family:"Source Han Serif SC","STSong","SimSun",serif;font-weight:900;letter-spacing:.1em;font-size:clamp(19px,1.6vw,25px);gap:.56em;white-space:nowrap}
+.mark svg{width:1.49em;height:1.49em}
+.mark small{font-size:14px;color:#decda9;letter-spacing:.19em}
+.choice{gap:clamp(16px,2.8vw,44px)}
+.choice button{font-weight:600;font-size:16px;color:#d5c9bc;position:relative;letter-spacing:.1em;padding:8px 2px;white-space:nowrap}
+.choice button[aria-pressed=true]{color:var(--gold);text-shadow:0 0 16px #e8924c6e}
+.choice button[aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,#f8b856,#fffdec,#f8b856,transparent)}
+.choice button:hover,.iconlink:hover{color:#fff}
+.iconlink{font-size:14px;color:#e3d5bc;letter-spacing:.08em;gap:.47em;white-space:nowrap;padding:8px 0}
+.iconlink svg{width:18px;height:18px}
+.cinema{max-width:100%;position:relative;margin:auto;box-shadow:0 15px 48px #0008,0 0 0 1px #cc9f62,0 0 0 4px #150e1c,0 0 0 5px #85603766;isolation:isolate;overflow:hidden;aspect-ratio:16/9;width:min(100%,calc(max(var(--height),310px)*16/9));background:#03030a}
+.cinema.portrait{aspect-ratio:9/16;width:min(100%,calc(max(var(--height),360px)*9/16))}
+video,.still{width:100%;height:100%;display:block;background:#030310;object-fit:contain}
+.still{position:absolute;inset:0;z-index:1;background:no-repeat center/100% 100%;cursor:pointer;overflow:hidden}
+.still:focus-visible{outline-offset:-5px}
+.watch,.enter{white-space:nowrap;justify-content:center;gap:.6em;font-weight:700;letter-spacing:.09em;border:1px solid #ffdc91;outline:1px solid #7c411d;box-shadow:0 2px 0 #502411,inset 0 0 0 3px #71291b88,inset 0 0 24px #4c170caa,0 5px 18px #07010f88;color:#fff1cd;text-shadow:0 1px 3px #471b12;background:linear-gradient(170deg,#d76826,#a5311a 56%,#832c26);min-height:46px;padding:.64em 1.64em}
+.watch{position:absolute;left:30.45%;top:81.1%;transform:translate(-50%,-50%);min-height:0;font-size:clamp(12px,1.48vw,22px)}
+.watch svg,.enter svg{width:1em;height:1em}
+.watch em{font:normal 500 .72em/1.3 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.055em;color:#ffe2aa}
+.portrait .watch{left:50%;top:92.1%;font-size:clamp(12px,1.8vh,21px);padding:.57em 1.39em}
+.still:hover .watch,.enter:hover{filter:brightness(1.17)}
+.banner{gap:14px;flex:1;min-width:0}
+.banner:before{content:"";width:5px;height:5px;transform:rotate(45deg);background:#ffdc87;outline:1px solid #bd8a4a;outline-offset:3px;margin-left:5px}
+h1{font-family:"KaiTi","STKaiti",serif;font-size:clamp(19px,2vw,28px);letter-spacing:.08em;font-weight:600;margin:0;white-space:nowrap}
+.tag{color:#e1d5c6;font-size:14px;letter-spacing:.03em}
+.actions{gap:24px}
+.enter{font-size:18px;min-width:183px;line-height:1.25;letter-spacing:.21em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.alert{font-size:14px;text-align:center;color:#ffd698;margin:14px 0 0}
+.alert a{text-decoration:underline}
+@media(max-width:1100px){.mark small,.tag{display:none}.choice button{font-size:15px}.actions{gap:18px}}
+@media(max-height:649px) and (min-width:641px){main{--height:calc(100svh - 125px);margin:5px auto 10px}header{min-height:0;padding-bottom:11px}footer{padding-top:12px}.enter{font-size:15px;min-height:36px}.watch{font-size:14px}.portrait .watch{font-size:12px}body{align-content:start}}
+@media(max-width:720px){main{width:93vw;--height:calc(100svh - 210px)}.mark{font-size:18px}.choice{gap:16px}.choice button{font-size:14px}header{padding-bottom:10px;gap:8px}header .iconlink{display:none}.actions{gap:13px}.enter{font-size:15px;padding:.65em 1.15em;min-width:140px}.watch{font-size:clamp(11px,2.5vw,15px);padding:.61em 1.05em}footer{padding-top:17px}.iconlink{font-size:13px}h1{font-size:18px}.banner{gap:10px}}
+@media(max-width:540px){.mark{font-size:16px;gap:5px}.choice button{font-size:13px;letter-spacing:.025em}.choice{gap:13px}.watch{font-size:clamp(10px,2.7vw,13px)}.portrait .watch{font-size:14px}.mark svg{width:23px}footer{display:grid;grid-template-columns:1fr;gap:14px}.banner{justify-content:center}.actions{justify-content:center;gap:22px}.enter{font-size:16px}main{margin:10px auto}.cinema.portrait{max-height:calc(100svh - 184px)}}
+@media(max-width:365px){.mark svg,.watch em{display:none}.actions{gap:15px}}
+@media(max-height:430px) and (orientation:landscape){main{--height:calc(100svh - 102px);margin:4px auto}.cinema{width:min(100%,calc(var(--height)*16/9))}.cinema.portrait{width:calc(var(--height)*9/16)}.mark{font-size:16px}.choice button{font-size:13px;padding:5px 0}header{min-height:0;padding-bottom:7px}footer{padding-top:10px}.enter{font-size:14px;min-height:30px}.watch{font-size:11px}.portrait .watch{padding:.48em .86em;font-size:10px}.portrait .watch em{display:none}h1{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="#c78636"/><path d="M20 0l4 15 15 5-15 5-4 15-4-15L1 20l15-5Z" fill="#eeb45b"/><path d="M20 3v17H4l12-4Zm0 34V20h16l-12 4Z" fill="#fff3c3"/><circle cx="20" cy="20" r="5.8" fill="#6c1c17" stroke="#ffe59b"/></svg>归风战记 <small>没寄出的信</small></div>
+ <nav aria-label="切换宣传片" class="choice">
+  <button type="button" aria-pressed="true" data-movie="0">先导预告</button>
+  <button type="button" aria-pressed="false" data-movie="1">五职业短片</button>
+ </nav>
+ <a class="iconlink" href="旅人手册.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></svg>旅人手册</a>
+</header>
+<div class="cinema">
+ <video controls playsinline preload="metadata" aria-label="天黑前就回来" aria-describedby="desc" src="VIDEO1" poster="COVER1"></video>
+ <button type="button" class="still" hidden>
+  <span class="watch"><svg aria-hidden="true" viewBox="0 0 18 18"><path fill="currentColor" d="M3 1 17 9 3 17Z"/></svg><span id="action">播放预告</span> <em>00:52</em></span>
+ </button>
+</div>
+<p class="alert" role="status" hidden>此处未能播放，<a href="VIDEO1">直接打开视频</a>。离线观看时，请将“宣传片”文件夹与本页放在一起。</p>
+<footer>
+ <div class="banner"><h1 aria-live="polite">天黑前就回来</h1><span class="tag">七年前的赌约，还算数吗？</span></div>
+ <div class="actions">
+  <a class="iconlink direct" download href="LIGHT1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>保存轻量版</a>
+  <a class="enter" href="归风战记.html">进入游戏<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m4 3 8 8-8 8m8-16 8 8-8 8"/></svg></a>
+ </div>
+</footer>
+<p id="desc" class="sr">画面以游戏实机录像和故事插画剪成，配有器乐和打击音效。朋友约定转职慢的人请吃面，七年后，旅馆收到一封信。五位冒险者陆续上场，越过树林、海港与雪山。网页游戏需手动点击进入。</p>
+<noscript><p><a href="VIDEO2">观看五职业短片</a></p></noscript>
+</main>
+<script>
+'use strict'
+const get=s=>document.querySelector(s)
+const films=[
+ {name:'天黑前就回来',file:'VIDEO1',light:'LIGHT1',card:get('video').getAttribute('poster'),note:'七年前的赌约，还算数吗？',time:'00:52'},
+ {name:'这次你选谁？',file:'VIDEO2',light:'LIGHT2',card:'COVER2',note:'从 1 级启程，在 18 级决定转职方向。',time:'00:22'}
+]
+const player=get('video'),button=get('.still'),warning=get('.alert')
+const tabs=Array.from(document.querySelectorAll('[data-movie]'))
+let current=0
+function poster(replay=false){
+ button.hidden=false
+ get('#action').textContent=replay?'再看一遍':current?'播放短片':'播放预告'
+ button.setAttribute('aria-label',(replay?'重新播放':'播放')+'《'+films[current].name+'》')
+}
+function select(n){
+ const film=films[n]
+ player.pause()
+ if(n!==current){player.src=film.file;player.poster=film.card;current=n;player.load()}
+ get('.cinema').classList.toggle('portrait',!!n)
+ tabs.forEach((el,i)=>el.setAttribute('aria-pressed',i===n?'true':'false'))
+ get('.direct').href=film.light
+ get('h1').textContent=film.name;get('.tag').textContent=film.note
+ document.title='归风战记 · '+film.name
+ warning.hidden=!player.error; get('.alert a').href=film.file
+ button.style.backgroundImage='url("'+film.card+'")'
+ get('.watch em').textContent=film.time
+ player.setAttribute('aria-label',film.name)
+ get('#desc').textContent=n?'配乐和实机音效。剑士、拳师、枪手、术士与行者轮流登场，最后出现十八级转职的提示。':'配乐和实机音效。朋友约定转职慢的人请吃面，七年后，旅馆收到一封信。五位冒险者陆续上场，越过树林、海港与雪山。'
+ poster()
+}
+button.addEventListener('click',async()=>{
+ const old=current
+ if(player.ended)player.currentTime=0
+ button.hidden=true;warning.hidden=true
+ try{await player.play();if(current===old)player.focus({preventScroll:true})}
+ catch(e){if(current!==old||e.name==='AbortError')return;poster();warning.hidden=false}
+})
+player.addEventListener('play',()=>{button.hidden=true;warning.hidden=true})
+player.addEventListener('ended',()=>{poster(true);button.focus({preventScroll:true})})
+player.addEventListener('error',()=>{if(player.error){warning.hidden=false;poster()}})
+tabs.forEach((el,n)=>el.addEventListener('click',()=>{if(current!==n)select(n)}))
+select(location.hash==='#roles'?1:0)
+</script>
+</body>
+</html>

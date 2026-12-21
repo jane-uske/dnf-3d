@@ -1,0 +1,1397 @@
+[
+ {
+  "name": "whistle",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_A#3_rr1_Main.wav",
+  "key": 70,
+  "limit": 2.52,
+  "pitched": true
+ },
+ {
+  "name": "whistle",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_A#4_rr1_Main.wav",
+  "key": 82,
+  "limit": 2.52,
+  "pitched": true
+ },
+ {
+  "name": "whistle",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_C4_rr1_Main.wav",
+  "key": 72,
+  "limit": 2.52,
+  "pitched": true
+ },
+ {
+  "name": "whistle",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_D4_rr1_Main.wav",
+  "key": 74,
+  "limit": 2.52,
+  "pitched": true
+ },
+ {
+  "name": "whistle",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_E4_rr1_Main.wav",
+  "key": 76,
+  "limit": 2.52,
+  "pitched": true
+ },
+ {
+  "name": "whistle",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_F#4_rr1_Main.wav",
+  "key": 78,
+  "limit": 2.52,
+  "pitched": true
+ },
+ {
+  "name": "whistle",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_F3_rr1_Main.wav",
+  "key": 65,
+  "limit": 2.52,
+  "pitched": true
+ },
+ {
+  "name": "whistle",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_G#3_rr1_Main.wav",
+  "key": 68,
+  "limit": 2.52,
+  "pitched": true
+ },
+ {
+  "name": "whistle",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_G#4_rr1_Main.wav",
+  "key": 80,
+  "limit": 2.52,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_C2_vl3_rr1.wav",
+  "key": 36,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_C3_vl3_rr1.wav",
+  "key": 48,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_C4_vl3_rr1.wav",
+  "key": 60,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_C5_vl3_rr1.wav",
+  "key": 72,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_C6_vl3_rr1.wav",
+  "key": 84,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_E2_vl3_rr1.wav",
+  "key": 40,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_E3_vl3_rr1.wav",
+  "key": 52,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_E4_vl3_rr1.wav",
+  "key": 64,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_E5_vl3_rr1.wav",
+  "key": 76,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_E6_vl3_rr1.wav",
+  "key": 88,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_G#3_vl3_rr1.wav",
+  "key": 56,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_G#4_vl3_rr1.wav",
+  "key": 68,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "piano",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Zithers/Grand Piano, Steinway B/NoSus/JHPiano_NoSus_Close_G#5_vl3_rr1.wav",
+  "key": 80,
+  "limit": 2.13,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl2_rr1.wav",
+  "key": 50,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_F#2_vl2_rr1.wav",
+  "key": 54,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_G2_vl2_rr1.wav",
+  "key": 55,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_A2_vl2_rr1.wav",
+  "key": 57,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_B2_vl2_rr1.wav",
+  "key": 59,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_D3_vl2_rr1.wav",
+  "key": 62,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A3_vl2_rr1.wav",
+  "key": 69,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl2_rr1.wav",
+  "key": 81,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_B3_vl2_rr1.wav",
+  "key": 71,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_D4_vl2_rr1.wav",
+  "key": 74,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#3_vl2_rr1.wav",
+  "key": 66,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#4_vl2_rr1.wav",
+  "key": 78,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "lute",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G3_vl2_rr1.wav",
+  "key": 67,
+  "limit": 1.313,
+  "pitched": true
+ },
+ {
+  "name": "tambor",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v3_rr1_Sum.wav",
+  "key": 0,
+  "limit": 1.2,
+  "pitched": false
+ },
+ {
+  "name": "tambor",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+  "key": 1,
+  "limit": 1.2,
+  "pitched": false
+ },
+ {
+  "name": "bongo",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Membranophones/Struck Membranophones/Bongos/BongoH_Hit1_v2_rr1_Mid.wav",
+  "key": 0,
+  "limit": 1.3,
+  "pitched": false
+ },
+ {
+  "name": "bongo",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Membranophones/Struck Membranophones/Bongos/BongoL_Hit1_v2_rr1_Mid.wav",
+  "key": 1,
+  "limit": 1.3,
+  "pitched": false
+ },
+ {
+  "name": "goblet",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Membranophones/Struck Membranophones/Darbuka/Darbuka_1_hit_vl2_rr1.wav",
+  "key": 0,
+  "limit": 1.15,
+  "pitched": false
+ },
+ {
+  "name": "goblet",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Membranophones/Struck Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav",
+  "key": 1,
+  "limit": 1.15,
+  "pitched": false
+ },
+ {
+  "name": "goblet",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Membranophones/Struck Membranophones/Darbuka/Darbuka_4_hit_vl2_rr1.wav",
+  "key": 2,
+  "limit": 1.15,
+  "pitched": false
+ },
+ {
+  "name": "march",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_HitSN_v4_rr1_Mid.wav",
+  "key": 0,
+  "limit": 1.28,
+  "pitched": false
+ },
+ {
+  "name": "march",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_HitSN_v5_rr1_Mid.wav",
+  "key": 1,
+  "limit": 1.28,
+  "pitched": false
+ },
+ {
+  "name": "shake",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1D_rr2_Mid.wav",
+  "key": 0,
+  "limit": 1.23,
+  "pitched": false
+ },
+ {
+  "name": "brass",
+  "library": "VCSL",
+  "hash": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "file": "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_mf1.wav",
+  "key": 0,
+  "limit": 2.56,
+  "pitched": false
+ },
+ {
+  "name": "flute",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Flute/susvib/LDFlute_susvib_A3_v1_1.wav",
+  "key": 69,
+  "limit": 2.64,
+  "pitched": true
+ },
+ {
+  "name": "flute",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Flute/susvib/LDFlute_susvib_A4_v1_1.wav",
+  "key": 81,
+  "limit": 2.64,
+  "pitched": true
+ },
+ {
+  "name": "flute",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Flute/susvib/LDFlute_susvib_C3_v1_1.wav",
+  "key": 60,
+  "limit": 2.64,
+  "pitched": true
+ },
+ {
+  "name": "flute",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_1.wav",
+  "key": 72,
+  "limit": 2.64,
+  "pitched": true
+ },
+ {
+  "name": "flute",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Flute/susvib/LDFlute_susvib_C5_v1_1.wav",
+  "key": 84,
+  "limit": 2.64,
+  "pitched": true
+ },
+ {
+  "name": "flute",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Flute/susvib/LDFlute_susvib_E3_v1_1.wav",
+  "key": 64,
+  "limit": 2.64,
+  "pitched": true
+ },
+ {
+  "name": "flute",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Flute/susvib/LDFlute_susvib_E4_v1_1.wav",
+  "key": 76,
+  "limit": 2.64,
+  "pitched": true
+ },
+ {
+  "name": "reed",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Oboe/Vib/Oboe_Vib_A#2_v1_Main.wav",
+  "key": 58,
+  "limit": 2.47,
+  "pitched": true
+ },
+ {
+  "name": "reed",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Oboe/Vib/Oboe_Vib_A#3_v1_Main.wav",
+  "key": 70,
+  "limit": 2.47,
+  "pitched": true
+ },
+ {
+  "name": "reed",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Oboe/Vib/Oboe_Vib_A#4_v1_Main.wav",
+  "key": 82,
+  "limit": 2.47,
+  "pitched": true
+ },
+ {
+  "name": "reed",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Oboe/Vib/Oboe_Vib_D3_v1_Main.wav",
+  "key": 62,
+  "limit": 2.47,
+  "pitched": true
+ },
+ {
+  "name": "reed",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Oboe/Vib/Oboe_Vib_D4_v1_Main.wav",
+  "key": 74,
+  "limit": 2.47,
+  "pitched": true
+ },
+ {
+  "name": "reed",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Oboe/Vib/Oboe_Vib_F3_v1_Main.wav",
+  "key": 65,
+  "limit": 2.47,
+  "pitched": true
+ },
+ {
+  "name": "reed",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Woodwinds/Oboe/Vib/Oboe_Vib_F4_v1_Main.wav",
+  "key": 77,
+  "limit": 2.47,
+  "pitched": true
+ },
+ {
+  "name": "horn",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Brass/F Horn/sus/MOHorn_sus_A#1_v2_1.wav",
+  "key": 46,
+  "limit": 2.33,
+  "pitched": true
+ },
+ {
+  "name": "horn",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Brass/F Horn/sus/MOHorn_sus_A2_v2_1.wav",
+  "key": 57,
+  "limit": 2.33,
+  "pitched": true
+ },
+ {
+  "name": "horn",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Brass/F Horn/sus/MOHorn_sus_C1_v2_1.wav",
+  "key": 36,
+  "limit": 2.33,
+  "pitched": true
+ },
+ {
+  "name": "horn",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Brass/F Horn/sus/MOHorn_sus_C3_v2_1.wav",
+  "key": 60,
+  "limit": 2.33,
+  "pitched": true
+ },
+ {
+  "name": "horn",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Brass/F Horn/sus/MOHorn_sus_D#1_v2_1.wav",
+  "key": 39,
+  "limit": 2.33,
+  "pitched": true
+ },
+ {
+  "name": "horn",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Brass/F Horn/sus/MOHorn_sus_D2_v2_1.wav",
+  "key": 50,
+  "limit": 2.33,
+  "pitched": true
+ },
+ {
+  "name": "horn",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Brass/F Horn/sus/MOHorn_sus_F2_v2_1.wav",
+  "key": 53,
+  "limit": 2.33,
+  "pitched": true
+ },
+ {
+  "name": "horn",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Brass/F Horn/sus/MOHorn_sus_G1_v2_1.wav",
+  "key": 43,
+  "limit": 2.33,
+  "pitched": true
+ },
+ {
+  "name": "viola",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+  "key": 57,
+  "limit": 3.24,
+  "pitched": true
+ },
+ {
+  "name": "viola",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+  "key": 47,
+  "limit": 3.24,
+  "pitched": true
+ },
+ {
+  "name": "viola",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/susvib/susvib_B3_v1_1.wav",
+  "key": 71,
+  "limit": 3.24,
+  "pitched": true
+ },
+ {
+  "name": "viola",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/susvib/susvib_C1_v1_1.wav",
+  "key": 36,
+  "limit": 3.24,
+  "pitched": true
+ },
+ {
+  "name": "viola",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+  "key": 60,
+  "limit": 3.24,
+  "pitched": true
+ },
+ {
+  "name": "viola",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+  "key": 50,
+  "limit": 3.24,
+  "pitched": true
+ },
+ {
+  "name": "viola",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/susvib/susvib_E1_v1_1.wav",
+  "key": 40,
+  "limit": 3.24,
+  "pitched": true
+ },
+ {
+  "name": "viola",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+  "key": 64,
+  "limit": 3.24,
+  "pitched": true
+ },
+ {
+  "name": "viola",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+  "key": 53,
+  "limit": 3.24,
+  "pitched": true
+ },
+ {
+  "name": "viola",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+  "key": 43,
+  "limit": 3.24,
+  "pitched": true
+ },
+ {
+  "name": "viola",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/susvib/susvib_G3_v1_1.wav",
+  "key": 67,
+  "limit": 3.24,
+  "pitched": true
+ },
+ {
+  "name": "pad",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/susVib/VlnEns_susVib_A2_v1.wav",
+  "key": 57,
+  "limit": 3.41,
+  "pitched": true
+ },
+ {
+  "name": "pad",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav",
+  "key": 69,
+  "limit": 3.41,
+  "pitched": true
+ },
+ {
+  "name": "pad",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v1.wav",
+  "key": 59,
+  "limit": 3.41,
+  "pitched": true
+ },
+ {
+  "name": "pad",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v1.wav",
+  "key": 83,
+  "limit": 3.41,
+  "pitched": true
+ },
+ {
+  "name": "pad",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav",
+  "key": 72,
+  "limit": 3.41,
+  "pitched": true
+ },
+ {
+  "name": "pad",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v1.wav",
+  "key": 62,
+  "limit": 3.41,
+  "pitched": true
+ },
+ {
+  "name": "pad",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav",
+  "key": 76,
+  "limit": 3.41,
+  "pitched": true
+ },
+ {
+  "name": "pad",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav",
+  "key": 66,
+  "limit": 3.41,
+  "pitched": true
+ },
+ {
+  "name": "pad",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/susVib/VlnEns_susVib_G2_v1.wav",
+  "key": 55,
+  "limit": 3.41,
+  "pitched": true
+ },
+ {
+  "name": "pad",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav",
+  "key": 79,
+  "limit": 3.41,
+  "pitched": true
+ },
+ {
+  "name": "fiddle",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A3_f.wav",
+  "key": 57,
+  "limit": 2.45,
+  "pitched": true
+ },
+ {
+  "name": "fiddle",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A4_f.wav",
+  "key": 69,
+  "limit": 2.45,
+  "pitched": true
+ },
+ {
+  "name": "fiddle",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A5_f.wav",
+  "key": 81,
+  "limit": 2.45,
+  "pitched": true
+ },
+ {
+  "name": "fiddle",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_f.wav",
+  "key": 60,
+  "limit": 2.45,
+  "pitched": true
+ },
+ {
+  "name": "fiddle",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_f.wav",
+  "key": 72,
+  "limit": 2.45,
+  "pitched": true
+ },
+ {
+  "name": "fiddle",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_f.wav",
+  "key": 64,
+  "limit": 2.45,
+  "pitched": true
+ },
+ {
+  "name": "fiddle",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_f.wav",
+  "key": 76,
+  "limit": 2.45,
+  "pitched": true
+ },
+ {
+  "name": "fiddle",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_f.wav",
+  "key": 55,
+  "limit": 2.45,
+  "pitched": true
+ },
+ {
+  "name": "fiddle",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G4_f.wav",
+  "key": 67,
+  "limit": 2.45,
+  "pitched": true
+ },
+ {
+  "name": "cello",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/spic/spic_A2_v2_RR1.wav",
+  "key": 57,
+  "limit": 1.057,
+  "pitched": true
+ },
+ {
+  "name": "cello",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/spic/spic_B1_v2_RR1.wav",
+  "key": 47,
+  "limit": 1.057,
+  "pitched": true
+ },
+ {
+  "name": "cello",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/spic/spic_B3_v2_RR1.wav",
+  "key": 71,
+  "limit": 1.057,
+  "pitched": true
+ },
+ {
+  "name": "cello",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/spic/spic_C1_v2_RR1.wav",
+  "key": 36,
+  "limit": 1.057,
+  "pitched": true
+ },
+ {
+  "name": "cello",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/spic/spic_C3_v2_RR1.wav",
+  "key": 60,
+  "limit": 1.057,
+  "pitched": true
+ },
+ {
+  "name": "cello",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/spic/spic_D2_v2_RR1.wav",
+  "key": 50,
+  "limit": 1.057,
+  "pitched": true
+ },
+ {
+  "name": "cello",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/spic/spic_E1_v2_RR1.wav",
+  "key": 40,
+  "limit": 1.057,
+  "pitched": true
+ },
+ {
+  "name": "cello",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/spic/spic_E3_v2_RR1.wav",
+  "key": 64,
+  "limit": 1.057,
+  "pitched": true
+ },
+ {
+  "name": "cello",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/spic/spic_F2_v2_RR1.wav",
+  "key": 53,
+  "limit": 1.057,
+  "pitched": true
+ },
+ {
+  "name": "cello",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/spic/spic_G1_v2_RR1.wav",
+  "key": 43,
+  "limit": 1.057,
+  "pitched": true
+ },
+ {
+  "name": "cello",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Cello Section/spic/spic_G3_v2_RR1.wav",
+  "key": 67,
+  "limit": 1.057,
+  "pitched": true
+ },
+ {
+  "name": "spic",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/Spic/VlnEns_Spic_A2_v2_rr1.wav",
+  "key": 57,
+  "limit": 1.067,
+  "pitched": true
+ },
+ {
+  "name": "spic",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr1.wav",
+  "key": 69,
+  "limit": 1.067,
+  "pitched": true
+ },
+ {
+  "name": "spic",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/Spic/VlnEns_Spic_B2_v2_rr1.wav",
+  "key": 59,
+  "limit": 1.067,
+  "pitched": true
+ },
+ {
+  "name": "spic",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/Spic/VlnEns_Spic_B4_v2_rr1.wav",
+  "key": 83,
+  "limit": 1.067,
+  "pitched": true
+ },
+ {
+  "name": "spic",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr1.wav",
+  "key": 72,
+  "limit": 1.067,
+  "pitched": true
+ },
+ {
+  "name": "spic",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/Spic/VlnEns_Spic_D3_v2_rr1.wav",
+  "key": 62,
+  "limit": 1.067,
+  "pitched": true
+ },
+ {
+  "name": "spic",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr1.wav",
+  "key": 76,
+  "limit": 1.067,
+  "pitched": true
+ },
+ {
+  "name": "spic",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr1.wav",
+  "key": 66,
+  "limit": 1.067,
+  "pitched": true
+ },
+ {
+  "name": "spic",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/Spic/VlnEns_Spic_G2_v2_rr1.wav",
+  "key": 55,
+  "limit": 1.067,
+  "pitched": true
+ },
+ {
+  "name": "spic",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr1.wav",
+  "key": 79,
+  "limit": 1.067,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav",
+  "key": 34,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+  "key": 45,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_B2_v1_rr1.wav",
+  "key": 59,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C#2_v1_rr1.wav",
+  "key": 49,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",
+  "key": 36,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav",
+  "key": 38,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr1.wav",
+  "key": 28,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav",
+  "key": 40,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr1.wav",
+  "key": 52,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav",
+  "key": 30,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav",
+  "key": 42,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#1_v1_rr1.wav",
+  "key": 44,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#2_v1_rr1.wav",
+  "key": 56,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "bass",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v1_rr1.wav",
+  "key": 31,
+  "limit": 1.175,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_A2_mf.wav",
+  "key": 45,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_A4_mf.wav",
+  "key": 69,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_B3_mf.wav",
+  "key": 59,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_B5_mf.wav",
+  "key": 83,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_C3_mf.wav",
+  "key": 48,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_C5_mf.wav",
+  "key": 72,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_D2_mf.wav",
+  "key": 38,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_D4_mf.wav",
+  "key": 62,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_E3_mf.wav",
+  "key": 52,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_E5_mf.wav",
+  "key": 76,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_F2_mf.wav",
+  "key": 41,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_F4_mf.wav",
+  "key": 65,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_G3_mf.wav",
+  "key": 55,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "harp",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Strings/Harp/KSHarp_G5_mf.wav",
+  "key": 79,
+  "limit": 1.829,
+  "pitched": true
+ },
+ {
+  "name": "celesta",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Percussion/Glock/glock_medium_C5.wav",
+  "key": 84,
+  "limit": 1.913,
+  "pitched": true
+ },
+ {
+  "name": "celesta",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Percussion/Glock/glock_medium_C6.wav",
+  "key": 96,
+  "limit": 1.913,
+  "pitched": true
+ },
+ {
+  "name": "celesta",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Percussion/Glock/glock_medium_G4.wav",
+  "key": 79,
+  "limit": 1.913,
+  "pitched": true
+ },
+ {
+  "name": "celesta",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Percussion/Glock/glock_medium_G5.wav",
+  "key": 91,
+  "limit": 1.913,
+  "pitched": true
+ },
+ {
+  "name": "celesta",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Percussion/Glock/glock_medium_G6.wav",
+  "key": 103,
+  "limit": 1.913,
+  "pitched": true
+ },
+ {
+  "name": "timpani",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav",
+  "key": 0,
+  "limit": 1.846,
+  "pitched": false
+ },
+ {
+  "name": "timpani",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Percussion/Timpani/Timpani3_Hit_v3_rr1_Sum.wav",
+  "key": 1,
+  "limit": 1.846,
+  "pitched": false
+ },
+ {
+  "name": "timpani",
+  "library": "VSCO-2-CE",
+  "hash": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "file": "Percussion/Timpani/Timpani5_Hit_v3_rr1_Sum.wav",
+  "key": 2,
+  "limit": 1.846,
+  "pitched": false
+ }
+]

@@ -1,0 +1,50 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import {openGame} from './test.mjs'
+import assert from 'node:assert/strict'
+// Exercise completed and broken entries with tones, without reading client audio.
+import {inventory} from './wake-tones.mjs'
+const names=JSON.stringify(inventory)
+const root=path.resolve('../proof/wake/sample-folder'),out=path.join(root,'Music')
+fs.mkdirSync(out,{recursive:true})
+const b=Buffer.alloc(8044);b.write('RIFF');b.writeUInt32LE(8036,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22)
+b.writeUInt32LE(8000,24);b.writeUInt32LE(16000,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(8000,40)
+for(let i=0;i<4000;i++)b.writeInt16LE(Math.trunc(Math.sin(i*.139)*4000),44+i*2)
+for(const m of JSON.parse(names))fs.writeFileSync(path.join(out,path.basename(m.Name).replace(/\.ogg$/i,'.wav')),m.Length<32?b.subarray(0,1):b)
+fs.writeFileSync(path.join(root,'skip.NPK'),'unrelated')
+const {browser,page:p,shot,errors}=await openGame({width:1152,height:680,seed:884})
+try{
+ const ready=async()=>{await p.waitForFunction(()=>window.ready,null,{timeout:85000});await p.evaluate(()=>app.desk.ready);await p.waitForTimeout(440)}
+ await ready()
+ const chooser=p.waitForEvent('filechooser')
+ await p.locator('[data-do="connectMedia"]').click()
+ await(await chooser).setFiles(root)
+ await p.waitForFunction(()=>app.desk.notice.includes('可从')&&!app.desk.pending,null,{timeout:50000})
+ console.log(await p.evaluate(()=>[app.desk.notice,app.audio.current,app.audio.streaming,app.audio.player?.loop]))
+ const files=await p.evaluate(()=>Object.fromEntries([...app.desk.files].map(([k,v])=>[k,v.name])))
+ console.log(files)
+ assert.equal(files.inn,'gate_old.wav');assert.equal(files.path0,'mirkwood.wav');assert.equal(files.lord0,'mirkwood_boss.wav');assert.equal(files.shop,'sera_shop.wav');assert.equal(files.village,'forest_town.wav')
+ assert.ok((await p.locator('.desk-status').textContent()).includes('8 个'))
+ await p.waitForFunction(()=>app.audio.player?.loop&&app.audio.current==='title')
+ await shot('wake-match')
+ await p.locator('[data-do="switchAudio"]').click()
+ assert.ok(await p.evaluate(()=>app.desk.builtin&&!app.audio.streaming&&app.desk.files.size===26&&app.desk.listening.startsWith('内置')))
+ await p.locator('[data-do="switchAudio"]').click()
+ await p.waitForFunction(()=>app.audio.player?.loop&&app.desk.listening.includes('intro.wav'))
+ await p.locator('[data-do="mediaTab:3"]').click()
+ assert.equal(await p.locator('.import-row').count(),36)
+ assert.equal(await p.locator('.import-row.bad').count(),8)
+ assert.ok((await p.locator('.import-row.used').count())>=20)
+ console.log('Unique files',await p.locator('.import-row.used').count(), 'Spare',await p.locator('.import-row.spare').count())
+ await shot('wake-summary')
+ await p.locator('[data-do="mediaTab:0"]').click()
+ await p.locator('select[data-track="inn"]').selectOption({label:'seria_gate.wav'})
+ await p.waitForFunction(()=>!app.desk.pending&&app.desk.files.get('inn').name==='seria_gate.wav')
+ await p.keyboard.press('Escape')
+ await p.reload()
+ await ready()
+ console.log(await p.evaluate(()=>[app.desk.files.size,app.desk.files.get('inn')?.name]))
+ assert.ok(await p.evaluate(()=>app.desk.files.get('inn')?.name==='seria_gate.wav'))
+ assert.deepEqual(errors,[])
+ console.log('FOLDER PASS')
+}finally{await browser.close()}

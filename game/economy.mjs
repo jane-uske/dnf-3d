@@ -1,0 +1,113 @@
+// Full-lifecycle UI and ledger checks against a finished save with over five pages of drops.
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {openGame} from './test.mjs'
+import {power,price,sale} from './src/book.js'
+import {fresh} from './src/vault.js'
+const file=process.argv[2]||'../testing/sideA/save-12.json'
+const start=fresh(JSON.parse(fs.readFileSync(file,'utf8')))
+const {page,errors,browser,shot}=await openGame({width:1280,height:720})
+const find=(action)=>page.locator('[data-do="'+action+'"]').first()
+const click=async action=>{await find(action).click({timeout:3500})}
+const key=k=>page.keyboard.press(k)
+const now=()=>page.evaluate(()=>structuredClone(app.c.p))
+const modal=()=>page.evaluate(()=>app.modal)
+const bagItems=()=>page.locator('.bag-grid .grid-item').evaluateAll(s=>s.map(e=>+e.dataset.do.slice(5)))
+const active=()=>page.evaluate(()=>app.data.id)
+const selected=()=>page.evaluate(()=>[...app.data.ids])
+const visible=async selector=>assert(await page.locator(selector).isVisible(),selector)
+const assertPane=async selector=>assert(await page.locator(selector).evaluate(e=>e.clientWidth>=e.scrollWidth&&e.clientHeight>=e.scrollHeight),'no overflow '+selector)
+const protect=e=>e.tier>2||e.pin||e.plus||e.relic!=null||power(e)>power(start.equip[e.slot])
+const report=[]
+try{
+ await page.waitForFunction(()=>window.ready)
+ await page.evaluate(p=>app.begin(p),start)
+ await page.waitForTimeout(500);await key('b');await visible('.bag-frame')
+ await assertPane('.gear-shelf')
+ assert.equal((await bagItems()).length,40)
+ await click('sheet:1')
+ assert.equal(await active(),start.bag[40].id)
+ let pages=[...start.bag.slice(0,40).map(e=>e.id)]
+ for(let i=1;i<Math.ceil(start.bag.length/40);i++){
+  if(i>1)await page.locator('.turn-sheet').last().click()
+  pages.push(...await bagItems())
+ }
+ assert.deepEqual(pages,start.bag.map(e=>e.id));report.push('all pages '+pages.length)
+ for(let i=1;i<8;i++){
+  await click('filter:'+i)
+  const expected=start.bag.filter(e=>i===6?e.pin:i===7?power(e)>power(start.equip[e.slot]):e.slot===i-1).slice(0,40)
+  assert.deepEqual(await bagItems(),expected.map(e=>e.id))
+ }
+ report.push('all filters')
+ await click('filter:0')
+ const first=start.bag.slice(0,40).find(e=>!protect(e))
+ await click('item:'+first.id);await click('pin');assert(await find('sell:'+first.id).isDisabled())
+ await click('filter:6');assert((await bagItems()).includes(first.id))
+ await click('filter:0')
+ await click('reclaim');await visible('.recycle-frame')
+ for(let i=0;i<3;i++)if(await find('salvage-tier:'+i).isEnabled())await click('salvage-tier:'+i)
+ let ids=await selected()
+ const list=start.bag.filter(e=>!protect(e)&&e.id!==first.id)
+ assert.deepEqual(ids.sort((a,b)=>a-b),list.map(e=>e.id).sort((a,b)=>a-b))
+ let quantity=list.reduce((q,e)=>q+e.tier+1+Math.floor(e.lv/9),0)
+ await click('salvage');assert.equal((await now()).ore,start.ore)
+ await click('scrap:'+list[0].id)
+ assert.equal((await selected()).length,list.length-1);assert(!(await find('salvage').textContent()).includes('确认'))
+ await click('scrap:'+list[0].id)
+ await click('salvage');await click('salvage');await visible('.bag-frame')
+ let v=await now()
+ assert.equal(v.ore,start.ore+quantity);assert.equal(v.gold,start.gold)
+ assert.deepEqual(v.bag.map(e=>e.id),start.bag.filter(e=>protect(e)||e.id===first.id).map(e=>e.id))
+ assert.deepEqual(v.equip,start.equip)
+ assert(v.bag.find(e=>e.id===first.id).pin)
+ report.push('scrap '+list.length+', ore +'+quantity)
+ await key('Escape')
+ await page.evaluate(()=>app.open('forge',{o:{shop:'forge',name:'锻造台'}}))
+ await assertPane('.forge-stock .gear-shelf')
+ await click('window:shop')
+ await visible('[data-do="buy:5:5"]');await click('buy:5:5')
+ const c=await now()
+ assert.equal(c.gold,v.gold-285);assert.equal(c.ore,v.ore+5)
+ await click('tab:1');await click('select:0')
+ const stock=await page.evaluate(()=>app.c.stock()[0])
+ await click('purchase:'+stock.id)
+ let n=await now(),newItem=n.bag.at(-1)
+ assert.equal(n.gold,c.gold-sale(stock)*4);assert.equal(n.bag.length,c.bag.length+1)
+ const bill=price(newItem)
+ await key('Escape');assert.equal(await modal(),'forge')
+ await click('filter:1')
+ while(!(await bagItems()).includes(newItem.id)){
+  if(!(await page.locator('.turn-sheet').last().isEnabled()))throw new Error('new item missing')
+  await page.locator('.turn-sheet').last().click()
+ }
+ await click('item:'+newItem.id);await click('smith')
+ const forged=await now()
+ assert.equal(forged.gold,n.gold-bill.gold);assert.equal(forged.ore,n.ore-bill.ore)
+ assert.equal(forged.bag.find(e=>e.id===newItem.id).plus,1)
+ await key('Escape')
+ report.push('shop + ore + forge and funds')
+ await key('b');await click('filter:1')
+ for(let i=0;i<6&&!(await bagItems()).includes(newItem.id);i++)await page.locator('.turn-sheet').last().click()
+ await click('item:'+newItem.id);await click('sell:'+newItem.id)
+ assert.equal((await now()).gold,forged.gold)
+ await click('sell:'+newItem.id)
+ const sold=await now()
+ assert.equal(sold.gold,forged.gold+sale({...newItem,plus:1}))
+ await click('order');await click('filter:6')
+ await click('item:'+first.id);await click('pin')
+ assert(!(await bagItems()).includes(first.id));await key('Escape')
+ report.push('two-stage sale; unlock refresh')
+ await key('n');await click('reset');await click('reset')
+ let sp=await now(),cost=sp.sp
+ assert.equal(sp.sp+sp.skill.reduce((a,b)=>a+b),start.sp+start.skill.reduce((a,b)=>a+b))
+ assert.deepEqual(sp.skill,[1,1,1,1,1,1,0,0])
+ await click('select:6');await click('learn:6')
+ assert.equal((await now()).sp,cost-1)
+ const restored=await page.evaluate(()=>app.vault.read(app.slot))
+ assert(restored);assert.deepEqual(restored.skill,(await now()).skill)
+ report.push('reset, learn, recover SP; save valid')
+ assert.deepEqual(errors,[])
+ console.log('PASS',report)
+}catch(err){
+ console.error(report);await shot('failedEconomy');throw err
+}finally{await browser.close()}

@@ -1,0 +1,33 @@
+import {openGame} from '../test.mjs'
+import assert from 'node:assert/strict'
+const url=process.env.BUILD||'../play.html'
+const {page,browser,errors,shot}=await openGame({url,width:1230,height:702})
+try{
+ await page.waitForFunction(()=>window.ready)
+ await page.click('[data-do="options"]')
+ await page.waitForFunction(()=>app.audio.ctx?.state==='running'&&app.audio.j>=4)
+ await shot(process.env.LABEL||'music-options')
+ const time=async()=>page.evaluate(()=>[app.audio.j,app.audio.acoustic,app.audio.music,app.audio.ctx.currentTime])
+ let t1=await time()
+ assert.equal(t1[1],true)
+ await page.click('[data-setting="acoustic"]')
+ await page.waitForTimeout(462)
+ let t2=await time()
+ assert.equal(t2[1],false);assert.ok(t2[0]>t1[0])
+ let slider=page.locator('[data-setting="music"]')
+ await slider.focus();await slider.press('Home')
+ await page.waitForTimeout(752)
+ let t3=await time()
+ assert.equal(t3[2],0);assert.ok(t3[0]<=t2[0]+2)
+ await slider.press('End')
+ await page.waitForTimeout(576)
+ let t4=await time();assert.ok(t4[0]>t3[0])
+ await page.reload()
+ await page.waitForFunction(()=>window.ready)
+ await page.click('[data-do="options"]')
+ assert.equal((await time())[1],false)
+ await page.click('[data-setting="acoustic"]')
+ let t5=await time();assert.equal(t5[1],true)
+ assert.deepEqual(errors,[])
+ console.log('PASS instrument change, mute/resume and reload',t1,t2,t3,t4,t5)
+}finally{await browser.close()}

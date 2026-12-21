@@ -1,0 +1,51 @@
+import {openGame} from './test.mjs'
+import assert from 'node:assert/strict'
+const tag=process.argv[2]||'inspect'
+const {browser,page,errors,shot}=await openGame({width:1640,height:932,url:process.env.BUILD||'../play.html'})
+const click=async k=>page.locator('[data-do="'+k+'"]').first().click({timeout:5100})
+const until=async fn=>page.waitForFunction(fn,null,{timeout:6600})
+try{
+ await until(()=>window.ready)
+ await click('start')
+ await page.waitForTimeout(350)
+ const m=page.mouse
+ await m.move(825,455)
+ assert(await page.evaluate(()=>document.elementFromPoint(825,455).id==='world'))
+ await m.wheel(0,-113)
+ await until(()=>app.magnify>.12)
+ await m.wheel(0,116)
+ await until(()=>app.magnify<.008)
+ await click('portrait')
+ await until(()=>app.magnify>.77)
+ for(let i=0;i<4;i++){
+  if(i)await click('class:'+i)
+  await page.waitForTimeout(475)
+  await shot(tag+'-near-'+i)
+  await m.move(791,438)
+  const start=await page.evaluate(()=>app.rotation)
+  await m.down()
+  await m.move(893,431,{steps:12})
+  await m.up()
+  const end=await page.evaluate(()=>app.rotation)
+  assert(end>start+1)
+  await click('pose')
+  await shot(tag+'-turn-'+i)
+  await page.keyboard.press('x')
+  await until(()=>app.trial?.hits>0)
+  await until(()=>!app.trial&&app.magnify>.78)
+  await click('portrait')
+  await until(()=>app.magnify<.008)
+  await click('portrait')
+  await until(()=>app.magnify>.77)
+ }
+ await page.setViewportSize({width:1000,height:768})
+ await shot(tag+'-small')
+ await click('portrait')
+ await until(()=>app.magnify<.008)
+ await click('begin')
+ await until(()=>app.playing)
+ assert(await page.evaluate(()=>app.lens.zoom>5))
+ assert.equal(errors.length,0)
+ console.log('PASS creator wheel, rotate, pose, 4x trial and return, class toggle, enter with normal camera')
+}finally{await browser.close()}
+

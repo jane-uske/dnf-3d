@@ -1,0 +1,35 @@
+import {openGame} from './test.mjs'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+const {page,browser,errors,shot}=await openGame({width:1280,height:720})
+const ready=p=>p.waitForFunction(()=>window.ready&&!!window.app)
+const slot=(i=0)=>'guifeng.wake.02:slot.'+i
+const stored=(tab,i)=>tab.evaluate(key=>JSON.parse(localStorage.getItem(key)),slot(i))
+try{
+ await ready(page)
+ await page.evaluate(p=>{app.begin(p);app.command('pause')},JSON.parse(fs.readFileSync('../testing/class0-1/save-1.json')))
+ const old=await stored(page,0)
+ const two=await page.context().newPage()
+ two.on('pageerror',e=>errors.push('2:'+e.message))
+ await two.goto(page.url());await ready(two)
+ await two.click('[data-do="start"]')
+ await two.evaluate(()=>{if(!app.modal)app.command('pause');app.c.p.gold+=71;app.c.save()})
+ await page.waitForSelector('[data-do="branch"]',{timeout:5000})
+ await shot(process.argv[2]||'two-windows')
+ assert.equal(await page.evaluate(()=>app.vault.temporary(0)),true)
+ await page.evaluate(()=>{app.c.p.gold+=15;app.c.save()})
+ assert.equal((await stored(two,0)).gold,old.gold+71)
+ await page.click('[data-do="branch"]')
+ assert.equal(await page.evaluate(()=>app.slot),1)
+ assert.equal(await page.evaluate(()=>app.c.slot),1)
+ assert.equal((await stored(page,1)).gold,old.gold+15)
+ assert.equal((await stored(two,0)).gold,old.gold+71)
+ assert.equal(await two.evaluate(()=>app.vault.read(1)?.gold),old.gold+15)
+ assert.equal(await two.evaluate(()=>app.vault.temporary(0)),false)
+ await page.click('[data-do="export"]',{noWaitAfter:true})
+ await page.reload();await ready(page)
+ assert.deepEqual(await page.evaluate(()=>app.vault.list().slice(0,2).map(v=>v.gold)),[old.gold+71,old.gold+15])
+ assert.equal(await two.evaluate(()=>app.vault.temporary(0)),false)
+ assert.deepEqual(errors,[])
+ console.log('PASS two real tabs, delayed storage event, separate writes and export, reload keeps both saves',old.name)
+}finally{await browser.close()}
