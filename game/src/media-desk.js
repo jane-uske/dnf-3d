@@ -6,11 +6,11 @@ import {media} from './paint.js'
 import {songs,alternate} from './scores.js'
 
 const tracks=[
- ['title','登录','intro'],['choose','选择角色','characterselectstage character_stage'],['inn','榆铃旅馆','gate_old gate seria_gate gran_seria'],
- ['village','榆铃村','forest_town elven_guard_old elven_guard'],['shop','商店','sera_shop'],['forest','林道','forest01_old forest01_new forest02'],['practice','演武场','tutorial'],['mooring','夜港','westcoast'],['firstroad','出村的路','elven_guard_old elven_guard'],
- ['city','风炉城','hendonmyre_old hendonmyre hendon_cityhall'],['night','夜行','forest02_old forest02'],['haven','潮灯港','westcoast_old westcoast'],['keep','铸钟遗址','skycastle'],['dungeon','其余地下城','forest02 forest01_new'],['boss','其余领主战','skycastle_boss'],
- ...['mirkwood','forest02','grakkarak_new','hall_of_doll','draconian_tower','skycastle','',''].flatMap((v,i)=>[
-  ['path'+i,gates[i].name,v],['lord'+i,gates[i].name+' · 领主',v&&i!==1?v+'_boss':'']
+ ['title','登录','intro'],['choose','选择角色','characterselectstage character_stage character_select'],['inn','榆铃旅馆','gate_old gate seria_gate seria_gate_old gran_seria'],
+ ['village','榆铃村','forest_town elven_guard_old elven_guard elvengard_old elvengard'],['shop','商店','sera_shop'],['forest','林道','forest01_old forest01_new forest01 forest02_old forest02'],['practice','演武场','tutorial'],['mooring','夜港','westcoast'],['firstroad','出村的路','elven_guard_old elven_guard elvengard_old elvengard'],
+ ['city','风炉城','hendonmyre_old hendonmyre hendonmyre_new hendon_cityhall'],['night','夜行','forest02_old forest02'],['haven','潮灯港','westcoast_old westcoast'],['keep','铸钟遗址','skycastle'],['dungeon','其余地下城','forest02 forest01_new'],['boss','其余领主战','skycastle_boss'],
+ ...['mirkwood mirkwood_old forest01_old forest01','forest02_old forest02 forest01_new','grakkarak_new grakkarak','hall_of_doll','draconian_tower','skycastle','',''].flatMap((v,i)=>[
+  ['path'+i,gates[i].name,v],['lord'+i,gates[i].name+' · 领主',i===0?'mirkwood_boss forest01_boss':i===1?'forest02_boss mirkwood_boss':i===2?'grakkarak_new_boss grakkarak_boss':v?v+'_boss':'']
  ])
 ]
 const noises=[

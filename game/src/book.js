@@ -40,6 +40,7 @@ export let keys=originalKeys
 export function configureKeys(arcade){keys=arcade?classicKeys:originalKeys}
 export const ranks=['普通','精良','稀有','远古','传说']
 export const rarity=['#f2e6d5','#75c6ff','#d79aff','#ff84b7','#ffba43']
+export const rankColor=tier=>globalThis.localLibrary?.leaves?(['#ffffff','#68d5ed','#b36bff','#ff6be6','#ffb400'][tier]||rarity[tier]):rarity[tier]
 export const slotNames=['武器','上衣','靴子','戒指','项链']
 export const consumables=['红莓药剂','蓝露药剂','归途羽印','蜂蜜面包','烟熏兽肉']
 export const potIcons=[8,9,10,12,13]
@@ -74,7 +75,13 @@ export function relicChance(p,id,hard=0){
 export const statLabels={atk:'攻击',def:'防御',hp:'生命',mp:'魔力',crit:'暴击',speed:'移速',haste:'冷却缩减'}
 export const need=l=>round(88+33*l+2.2*l*l)
 export const jobName=p=>p.job?classes[p.k].jobs[p.job-1][0]:classes[p.k].name
-export function skillName(p,i){return i<5?skillNames[p.k][i]:p.job?classes[p.k].jobs[p.job-1][3]:'转职秘技'}
+export function skillName(p,i){
+ if(p.k===0&&p.job===1&&globalThis.localLibrary?.blade){
+  if(i===1)return '五段斩'
+  if(i===3)return '拔刀斩'
+ }
+ return i<5?skillNames[p.k][i]:p.job?classes[p.k].jobs[p.job-1][3]:'转职秘技'
+}
 export function cdFor(p,i){return cooldown[i]*(1-p.stat.haste/100)*(1-max(0,p.skill[i]-1)*.037)}
 export function gear(p,slot,lv,tier,custom=''){
  const id=++p.serial,k=p.k

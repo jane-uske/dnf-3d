@@ -12,6 +12,8 @@ export const slotCount=5
 const slotIds=Array.from({length:slotCount},(_,i)=>i)
 const label='guifeng.wake.02:'
 const defaults={master:.7,music:.62,fx:.74,acoustic:true,alert:true,quality:2,follow:true,mouseLook:true,shake:.75,sense:1,showFPS:false,touch:false,side:false,echo:true,smallHit:false,assist:true,portrait:true,stageTalk:true,arcade:false,hand:true}
+export const CLASSIC_SETTINGS={side:true,arcade:true,mouseLook:false,hand:true,portrait:true,echo:true}
+export const FREE3D_SETTINGS={side:false,arcade:false,mouseLook:true,hand:true,portrait:true,echo:true}
 const key=(i,extra='')=>label+'slot.'+i+extra
 export function cleanName(s,limit=10){
  return String(s??'').replace(/[<>"&'\x00-\x1f\x7f]/g,'').trim().slice(0,limit)
@@ -170,12 +172,15 @@ export class Vault{
    reconcile(this.store)
   }catch{this.error=true}
   const touch=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches
-  this.settings={...defaults,touch,quality:touch?1:defaults.quality}
+  const classic=!!globalThis.localLibrary?.leaves&&!touch
+  this.settings={...defaults,...(classic?CLASSIC_SETTINGS:{}),touch,quality:touch?1:defaults.quality}
   try{
    let x=JSON.parse(this.get(label+'options'))
-   for(let key in defaults)if(typeof x?.[key]===typeof defaults[key])this.settings[key]=x[key]
-   // v1 enabled the street camera without asking. Only v2 records an explicit choice.
-   if(x?.lensVersion!==2)this.settings.side=false
+   if(x&&typeof x==='object'){
+    for(let key in defaults)if(typeof x[key]===typeof defaults[key])this.settings[key]=x[key]
+    // v1 enabled the street camera without asking. Only v2 records an explicit choice.
+    if(x.lensVersion!==2)this.settings.side=classic
+   }
   }catch{/* Invalid options use the defaults. */}
   const s=this.settings
   for(let key of ['master','music','fx','shake'])s[key]=clamp(s[key])

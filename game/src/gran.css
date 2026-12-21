@@ -167,3 +167,15 @@
 .atlas.path-face.blade-medal.rise-art{height:192px;background-size:auto 119%,cover;background-position:center 0,center}
 
 .atlas.career-art.blade-medal.path1{background-size:75% auto,cover!important;background-position:center 33%,center}
+
+/* 60版经典预设、剑魂高精度徽章与领主标识 */
+.classic-badge,.classic-sub{display:inline-block;margin-top:3px;padding:1px 6px;font:700 11px/1.25 "Microsoft YaHei",sans-serif;font-style:normal;border-radius:2px;letter-spacing:.3px}
+.classic-badge{color:#ffe69a;background:linear-gradient(#5a2c0e,#351608);border:1px solid #d9a44b;box-shadow:0 0 6px #ff9d3b44}
+.classic-sub{color:#a89e92;background:#1e1918b8;border:1px solid #594b3f}
+.bm-trials{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
+.bm-try{padding:5px 4px;font:700 12px/1.2 "Microsoft YaHei",sans-serif;color:#a8ecff;background:linear-gradient(#1b3242,#111d29);border:1px solid #4e98b8;border-radius:2px;cursor:pointer;white-space:nowrap;text-shadow:0 1px 1px #061018}
+.bm-try:hover{border-color:#9ef2ff;color:#fff;box-shadow:0 0 8px #58c9ff66}
+.preset-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #75532f66}
+.preset-row .btn{flex:1;padding:6px 10px;font-size:14px}
+.heirloom.brass #boss-bar .boss-tag{display:inline-block;margin-right:6px;padding:0 5px;font:700 11px/1.35 "Microsoft YaHei",sans-serif;color:#fff2b8;background:linear-gradient(#9f2218,#5a0c0a);border:1px solid #f0b15d;border-radius:2px;vertical-align:1px}
+

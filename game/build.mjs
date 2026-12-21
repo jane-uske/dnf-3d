@@ -14,6 +14,11 @@ delete assets.carriage
 const personal=process.env.SOURCE_FOLDER?await (await import('./client-bundle.mjs')).clientBundle(process.env.SOURCE_FOLDER):''
 const tags=Object.entries(assets).map(([key,url],i)=>'<script>unpack('+JSON.stringify(key)+','+JSON.stringify(url)+','+Math.round((i+1)*31/count)/100+')</script>').join('\n')
 let html=fs.readFileSync('index.html','utf8')
+if(process.env.SOURCE_FOLDER){
+ const {HTML_LABELS,applyLabels}=await import('./classic60-canon.mjs')
+ html=applyLabels(html,HTML_LABELS)
+}
+html=html
  .replace('</head>',()=>'<script type="text/plain" id="three-license">'+fs.readFileSync('node_modules/three/LICENSE','utf8')+'</script></head>')
 .replace('/*STYLE*/',()=>['style','chapter','gran'].map(n=>fs.readFileSync('src/'+n+'.css','utf8')).join('\n'))
 .replace('/*COACH*/',()=>coach)

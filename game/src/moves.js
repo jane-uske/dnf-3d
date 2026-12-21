@@ -32,6 +32,10 @@ export function makeMove(p,i,idx,air,run){
    clip=k===4?(air?'plunge':'drive'):air?(k?'dropkick':'dive'):(k?'rush':'thrust')
    t=air?.13:.112;duration=.39;dmg=air?1.61:1.36;lift=air?2:4.32;push=air?1.57:2.57
    reach+=.343;ds=air?.74:1.4;arc=1.17
+   if(k===0&&air){
+    m.plunge=true
+    m.shockwave={dmg:p.job===1?1.55:1.35,radius:p.job===1?3.25:2.65,lift:6.4,smite:1.55,color:p.job===1?0x7ce6ff:0xcfe8ff}
+   }
    if(k===4){t+=.046;duration+=.072;dmg*=1.119;arc=1.36}
   }
   if(!k&&clip==='cleave'&&globalThis.localLibrary?.blade){clip='rise';lift=5.48;push=2.72}
@@ -42,7 +46,11 @@ export function makeMove(p,i,idx,air,run){
   m.cancel=t+(fin?.137:k===1?.062:.083)
   m.chain=duration-(fin?.037:.05)
   m.follow=melee?.49:.13
-  if(p.job===1&&k===0)hit(t+.052,'wind',.47,6.27,.51,.13,0,{echo:true})
+  if(k===0&&p.job===1&&!air&&!run){
+   m.end*=.9;m.cancel*=.9;m.chain=min(m.end,m.chain*.9)
+   if(globalThis.localLibrary?.blade)m.color=0x8beeff
+  }
+  if(p.job===1&&k===0)hit(t+.052,'wind',fin?.62:.47,fin?6.8:6.27,fin?.62:.51,.13,fin?2.2:0,{echo:true})
  }else if(k===4&&i!==5){
   bellSkill(m,hit,repeat)
  }else if(i===0){
@@ -50,7 +58,12 @@ export function makeMove(p,i,idx,air,run){
   hit(t,['up','upper','flare','nova'][k],1.88,melee?2.68:12,melee?1.297:.25,.65,9.87,{heavy:true,splash:melee?0:2.2,smite:1.44})
   m.end=.492;m.stride=melee?.87:0;m.cancel=.255;m.follow=1.2;m.armor=.266;m.arc=.126
  }else if(i===1){
-  if(melee){
+  if(k===0&&p.job===1){
+   repeat(5,.095,.135,(t,j,last)=>hit(t,last?'up':j%2?'reverse':'cut',
+    last?1.52:.84,3.08,last?PI:1.72,last?3.35:.48,last?5.15:2.65,{heavy:last}))
+   m.stride=2.55;m.follow=2.4;m.end=.86;m.arc=.09;m.fiveFold=true
+   if(globalThis.localLibrary?.blade)m.color=0x8beeff
+  }else if(melee){
    repeat(3,.117,k?.179:.192,(t,j,last)=>hit(t,k?['kick','heel','whirl'][j]:['cut','reverse','spin'][j],
     last?1.48:1.07,k?2.42:2.97,last?PI:1.69,last?3.62:.51,last?4.53:2.94,{heavy:last}))
    m.stride=1.63;m.follow=2.1;m.end=.768;m.arc=k?.21:.07
@@ -67,9 +80,15 @@ export function makeMove(p,i,idx,air,run){
    .06,last?7.65:1.64,{shape:'area',radius:melee?5.73:5.23,pull:last?0:10.7,heavy:last,smite:.67}))
   m.end=.869;m.cancel=.701;m.armor=.662
  }else if(i===3){
-  hit(melee?.419:.347,['slam','crush','mortar','ice'][k],k===3?4.3:4.84,melee?1.617:12.7,PI,4.2,5.26,
-   {shape:'area',radius:melee?4.5:4.2,heavy:true,smite:4.5,freeze:k===3?1.6:0})
-  m.end=.811;m.cancel=.574;m.stride=melee?1.8:0;m.arc=melee?1.32:0;m.armor=.61
+  if(k===0&&p.job===1){
+   hit(.34,'spin',5.25,0,PI,3.8,5.4,{shape:'area',radius:5.4,heavy:true,smite:4.6,drawSword:true})
+   m.self=true;m.end=.74;m.cancel=.51;m.stride=.42;m.arc=0;m.armor=.52;m.drawSword=true
+   if(globalThis.localLibrary?.blade)m.color=0x8beeff
+  }else{
+   hit(melee?.419:.347,['slam','crush','mortar','ice'][k],k===3?4.3:4.84,melee?1.617:12.7,PI,4.2,5.26,
+    {shape:'area',radius:melee?4.5:4.2,heavy:true,smite:4.5,freeze:k===3?1.6:0})
+   m.end=.811;m.cancel=.574;m.stride=melee?1.8:0;m.arc=melee?1.32:0;m.armor=.61
+  }
  }else if(i===5){
   finisher(m,p,hit,repeat)
  }else if(i===4){
@@ -81,6 +100,11 @@ export function makeMove(p,i,idx,air,run){
    hit(t,clip,last?2.91:6/(n-1),melee?(k?3.37:5.53):13,k?1.69:1.98,
     last?5:.01,last?6.32:1.91,flags)
   })
+  if(k===0&&p.job===1){
+   const endT=m.hits.at(-1).t
+   hit(endT+.05,'wind',.82,7.4,.92,1.9,1.8,{echo:true,pierce:true})
+   hit(endT+.12,'wind',.82,7.4,.92,2.4,2.4,{echo:true,pierce:true})
+  }
   m.stride=melee?1.69:0;m.end=m.hits.at(-1).t+.33;m.cancel=m.end-.127;m.armor=m.end;m.inv=.514
  }
  m.first=m.hits[0].t;m.last=m.hits.at(-1).t

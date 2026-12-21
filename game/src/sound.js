@@ -460,6 +460,12 @@ export class Sound{
     snd(q.k===4?'mallet':q.k===3?'ice':'boom',.283,q.k===3?.78:1.146,.021)
     snd('rattle',.111,1.382,.066)
     break
+   case 'asheFork':
+    snd('clang',.31,1.18)
+    snd('thump',.38,.92,.01)
+    snd('kickdrum',.42,.88)
+    snd('blade',.22,.84)
+    break
    case 'land':if(u===b.a){snd('step',.167,.77);snd('kickdrum',.129,1.2)}break
    case 'dash':snd('swish',.318,1.083);snd('page',.21,.96);break
    case 'evade':snd('ice',.273,.584);break
@@ -469,10 +475,15 @@ export class Sound{
      const sound=['upperFX','stepFX','shadeFX','crushFX','danceFX','danceFX'][m.i]
      if(this.samples[sound]){
       const lag=m.first||.07
-      snd(sound,m.i===2?.283:.346,1,m.i===2?0:lag*.747)
-      if(m.i===2)snd('darkFX',.447,1,Math.max(.179,(m.last||.366)-.048))
-      if(m.i===1){snd('stepFX',.231,1.16,.24);snd('stepFX',.34,.858,.414)}
+      if(m.fiveFold){
+       for(let step=0;step<5;step++)snd('stepFX',step===4?.36:.24,.94+step*.08,step*.135)
+      }else{
+       snd(sound,m.i===2?.283:.346,1,m.i===2?0:lag*.747)
+       if(m.i===2)snd('darkFX',.447,1,Math.max(.179,(m.last||.366)-.048))
+       if(m.i===1){snd('stepFX',.231,1.16,.24);snd('stepFX',.34,.858,.414)}
+      }
      }
+     if(m.drawSword){snd('clang',.34,1.48,.29);snd('shear',.32,1.24,.32)}
     }
     if(k===4&&this.samples.guardArm&&m.i>=0)snd('guardArm',.235)
     if(k===1&&this.samples.fistArm&&m.i<0)snd('fistArm',.253)

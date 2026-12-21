@@ -41,7 +41,7 @@ import {sightlines} from './framing.js'
 import {Lens,Input} from './lens.js'
 import {sites,drawMarkers} from './landmarks.js'
 import {personPose} from './cast.js'
-import {inRiver,snow,ash,shadow} from './valley.js'
+import {inRiver,snow,ash,shadow,homeD,townD} from './valley.js'
 import {Campaign} from './campaign.js'
 import {enter,resumeRun} from './instance.js'
 import {illuminate} from './halls.js'
@@ -790,6 +790,20 @@ export class Client{
    }
    if(pyre>.02){env.mist.value.lerp(V(.706,.28,.165),pyre*.763);env.sunTint.value.y*=1-.244*pyre;env.sunTint.value.z*=1-.274*pyre}
    if(ice>.02){env.mist.value.lerp(V(.653,.791,.98),ice*.664);env.shadeTint.value.z+=ice*.126}
+   if(window.localLibrary?.leaves){
+    const elven=smooth(28,12,homeD(a.x,a.z)),hendon=smooth(38,18,townD(a.x,a.z))
+    if(elven>.01){
+     env.sunTint.value.lerp(V(.97,.91,.76),elven*.24*env.day.value)
+     env.shadeTint.value.lerp(V(.47,.58,.53),elven*.32*env.day.value)
+     env.mist.value.lerp(V(.56,.66,.59),elven*.34*env.day.value)
+     env.fogRange.value.y*=1-.18*elven
+    }
+    if(hendon>.01){
+     env.sunTint.value.lerp(V(.96,.89,.78),hendon*.22*env.day.value)
+     env.shadeTint.value.lerp(V(.52,.54,.64),hendon*.28*env.day.value)
+     env.mist.value.lerp(V(.67,.67,.69),hendon*.3*env.day.value)
+    }
+   }
   }
   if(preview)this.selection.light(t)
   env.cutaway.value.set(a.x,a.y+.978+a.air,a.z,preview?0:.021+lens.cut)

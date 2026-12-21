@@ -34,10 +34,11 @@ function figures(k){
 }
 export function creator(app){
  const k=app.k,c=classes[k],nm=app.nick??c.nickname
- let roster=classes.map((d,i)=>tile('class:'+i,face(i,65)+(i===k?motif('cyanFocus',0,66,'role-glow'):'')+'<div><b>'+d.name+'</b><span>'+d.weapon+'　·　'+['近战','近战','远程','远程','近战'][i]+'</span></div>','class-entry '+(i===k?'on':''),'aria-pressed="'+(i===k)+'"')).join('')
+ const classic=!!window.localLibrary?.leaves
+ let roster=classes.map((d,i)=>tile('class:'+i,face(i,65)+(i===k?motif('cyanFocus',0,66,'role-glow'):'')+'<div><b>'+d.name+'</b><span>'+d.weapon+'　·　'+['近战','近战','远程','远程','近战'][i]+'</span>'+(classic?'<em class="'+(i===0?'classic-badge':'classic-sub')+'">'+(i===0?'★ 60版高精度':'基础框架')+'</em>':'')+'</div>','class-entry '+(i===k?'on':''),'aria-pressed="'+(i===k)+'"')).join('')
  let p=newHero(k,c.nickname)
  const moves=[0,1,2,3,4].map(j=>tile('try:'+j,skillIcon(p,j,40),'try-attack','data-tip="skill:'+j+'" aria-label="试用'+skillName(p,j)+'"')).join('')
- const jobText=c.jobs.map((j,i)=>tile('try:5:'+(i+1),'<i style="color:'+style(j[4])+'">◆</i> '+j[0]+'<small>试放秘技 ▸</small><p>'+j[1]+'</p>','future','aria-label="试用'+j[3]+'"')).join('')
+ const jobText=c.jobs.map((j,i)=>tile('try:5:'+(i+1),'<i style="color:'+style(j[4])+'">◆</i> '+j[0]+'<small>试放秘技 ▸</small><p>'+j[1]+'</p>','future','aria-label="试用'+j[3]+'"')).join('')+(classic&&k===0?'<div class="bm-trials">'+tile('try:1:1','试放 · 五段斩','bm-try')+tile('try:3:1','试放 · 拔刀斩','bm-try')+tile('try:5:1','试放 · 极·鬼剑术','bm-try')+'</div>':'')
  const painting='<div class="portrait-cut" aria-hidden="true" style="--cutout:var(--'+heroArt[k]+')"></div>'
  const heading='<div class="calling"><b>'+vocation[k]+'</b><strong aria-label="'+c.name+'">'+(motif('jobLetters',k,196,'job-letters')||c.name)+'</strong></div>'
  return '<div class="creation" data-k="'+k+'">'+painting+heading+menuTitle('创建角色',act('slots','选择角色')+act('title','返回标题'))+

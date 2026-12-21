@@ -8,6 +8,7 @@ import {itemWindow,bindGlass} from './inspect.js'
 import {bindLesson} from './lesson.js'
 import {pursuits} from './rush.js'
 import {holds} from './throws.js'
+import {CLASSIC_SETTINGS,FREE3D_SETTINGS} from './vault.js'
 import {screenCue} from './commands.js'
 import {PI,max,min,clamp,round,seconds,dist,style} from './math.js'
 import {derive,raidRelic,classes,statLabels,slotNames,jobName,price,sale,skillName,unlock,keys,ranks,rarity,power,need,cdFor,potIcons} from './book.js'
@@ -122,6 +123,7 @@ export class Windows{
   const slider=(k,t,max=1)=>row('spread setting','<label for="opt-'+k+'">'+t+'</label><input id="opt-'+k+'" data-setting="'+k+'" type="range" min="'+(k==='sense'?.21:0)+'" max="'+max+'" step=".01" value="'+s[k]+'"><span>'+Math.round(s[k]*100)+'%</span>')
   const check=(k,t)=>'<label class="setting checkline"><input type="checkbox" data-setting="'+k+'" '+(s[k]?'checked':'')+'> '+t+'</label>'
   return frame('游戏设置',
+   row('preset-row',act('preset:classic60','60版经典手感',s.side&&s.arcade?'hot mini':'mini'),act('preset:free3d','3D自由视角',!s.side&&!s.arcade?'hot mini':'mini'))+
    slider('master','总音量')+slider('music','背景音乐')+slider('fx','动作音效')+'<hr>'+
    slider('shake','震屏强度')+slider('sense','视角灵敏度',2)+
    row('spread setting','<label>画质</label><select data-setting="quality">'+select(['流畅 · 无实时阴影','普通','精细','高精度'],s.quality)+'</select>')+
@@ -351,6 +353,13 @@ export class Windows{
   if(op==='tab'){if(k==='log'){d.study=0;d.angle=-.256;d.closeView=false}d.tab=i;delete d.select;delete d.id;delete d.result;return a.redraw()}
   if(op==='hand'){
    a.settings.hand=!a.settings.hand;a.apply();a.redraw();return
+  }
+  if(op==='preset'){
+   const classic=s==='classic60'
+   Object.assign(a.settings,classic?CLASSIC_SETTINGS:FREE3D_SETTINGS)
+   a.hud.changed=true;a.apply()
+   a.notify(classic?'已切换为 60版经典手感（横版怀旧 + 街机键位）':'已切换为 3D自由视角（WASD + 鼠标转向）')
+   a.redraw();return
   }
   if(op==='stroll'){
    if(c.run||c.match||c.quest||o?.key!=='cen')return

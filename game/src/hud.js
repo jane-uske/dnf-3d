@@ -1,7 +1,7 @@
 import {V,PI,TAU,sin,cos,clamp,abs,max,min,floor,round,hypot,dist,diff,angle,smooth,rand,seconds} from './math.js'
 import {inkNumber} from './folio.js'
 import {cancelWindow} from './cancel.js'
-import {keys,skillName,jobName,consumables,need,unlock,rarity,cdFor,mpCost,potIcons} from './book.js'
+import {keys,skillName,jobName,consumables,need,unlock,rankColor,cdFor,mpCost,potIcons} from './book.js'
 import {keepSignsReadable} from './signwork.js'
 import {enemyBands,addNumber,protect,floatWord,comboAnchor} from './legibility.js'
 import {readout,paintLife,floatingMark,updateDisplay} from './marks.js'
@@ -203,6 +203,10 @@ export class Hud{
    this.motion=q.manual+' Z　'+(q.m.grab?holds[q.m.k].name:skillName(b.p,q.m.i))+'　冷却 −8%'
    this.motionTime=1.35
   }
+  if(key==='asheFork'&&!q.guest){
+   this.motion='银光落刃'
+   this.motionTime=.72
+  }
   if(key==='hit'){
    const {u,combo,crit,back,air,counter,n}=q
    this.bumptime=.237;this.peak=combo
@@ -210,7 +214,8 @@ export class Hud{
    this.raise(u,q.dmg,q.guest?'ally':crit?'crit':q.heavy?'heavy':'hit',n)
    if(n===0){
     this.rtime=.817
-    this.rwords=[counter?'破招！':'',back?'背击！':'',air?'浮空追击':'',crit?'暴击！':''].filter(Boolean).slice(0,2)
+    const arcadeFX=!!window.localLibrary?.leaves
+    this.rwords=arcadeFX?[counter?'COUNTER!':'',back?'BACK ATTACK!':'',air?'AERIAL!':'',crit?'CRITICAL!':''].filter(Boolean).slice(0,2):[counter?'破招！':'',back?'背击！':'',air?'浮空追击':'',crit?'暴击！':''].filter(Boolean).slice(0,2)
    }
   }
   if(key==='catch'){
@@ -420,7 +425,7 @@ export class Hud{
    let ratio=clamp(boss.hp/boss.maxHp)
    if(bar.foe!==boss){
     bar.foe=boss;bar.dataset.id=boss.id
-    bar.innerHTML='<div>'+(woodBadge(boss.data.artCode,43)||bossFace(r.id,43))+'</div><section><b>Lv.'+boss.lv+'　'+boss.data.name+'</b><span></span>'+readout+'<div class="break-life"><i></i></div></section><aside><b></b><em></em><i></i></aside>'
+    bar.innerHTML='<div>'+(woodBadge(boss.data.artCode,43)||bossFace(r.id,43))+'</div><section><b>'+(window.localLibrary?.leaves?'<small class="boss-tag">领主</small>':'')+'Lv.'+boss.lv+'　'+boss.data.name+'</b><span></span>'+readout+'<div class="break-life"><i></i></div></section><aside><b></b><em></em><i></i></aside>'
    }
    let m=boss.act,wind=m&&!m.done,charging=boss.chargeNext
    const cue=bar.querySelector('aside')
@@ -447,7 +452,7 @@ export class Hud{
   let t=this.age
   for(let o of c.drops){
    const y=o.y+.181+max(0,sin(clamp(o.t/.49)*PI))*.831
-   let c=o.item?parseInt(rarity[o.item.tier].slice(1),16):o.ore?0x5dddff:o.pot===0?0xff2e29:0xffbd28
+   let c=o.item?parseInt(rankColor(o.item.tier).slice(1),16):o.ore?0x5dddff:o.pot===0?0xff2e29:0xffbd28
    let k=o.item?.233:.133
    d.solid.add(o.x,y,o.z,k*.683,k*.731,c,1,t*1.756,2)
    d.fire.add(o.x,y,o.z,k*1.84,k*1.64,c,.816)
@@ -600,7 +605,7 @@ export class Hud{
   enemyBands(this)
   for(let o of c.drops){
    let v=this.project(o.x,o.y+.493,o.z)
-   if(v&&o.item)this.word(adjective(o.item),...v,rarity[o.item.tier],'bold 14px "Microsoft YaHei"',3)
+   if(v&&o.item)this.word(adjective(o.item),...v,rankColor(o.item.tier),'bold 14px "Microsoft YaHei"',3)
   }
   if(!c.run&&c.pin&&this.app.settings.assist){
    let pin=c.pin,r=dist(a,pin),far=r>15||!this.project(pin.x,c.w.field(pin.x,pin.z)+2,pin.z)

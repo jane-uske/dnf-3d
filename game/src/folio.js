@@ -116,6 +116,12 @@ export class Kinetics{
    }
    this.add('flare',front(1.547,1.213),5.3,2.768,.296,{col:0xbb4dff,alpha:1.476,rot:-.216,scale:1.251})
    this.add('air',front(1.328,1.282),4.16,1.138,.231,{col:0xf7a4ff,rot:-.384,alpha:.842})
+  }else if(h.drawSword){
+   this.add('crescent',front(0,1.24),4.9,1.82,.26,{col:0x9eeeff,alpha:1.18,rot:yaw})
+   this.add('crescent',front(0,1.24),-4.9,1.82,.26,{col:0xffffff,alpha:.96,rot:yaw+PI})
+   this.add('flare',front(.15,1.24),5.6,2.1,.24,{col:0x7be0ff,alpha:1.05,rot:yaw})
+   this.add('air',front(.25,1.22),5.8,1.28,.22,{col:0xffffff,alpha:.92,rot:0})
+   this.add('embers',front(.1,1.08),2.6,2.8,.38,{col:0x9eeeff,rise:.95,alpha:.9})
   }else if(s===3||s===5&&h.final&&m.art==='blood'){
    this.add('fissure',v,7.8,7.4,.914,{floor:true,alpha:1.632,rot:yaw,scale:1.047})
    this.add('quake',v,7.2,6.676,.563,{floor:true,alpha:1.26,rot:yaw,scale:1.25})

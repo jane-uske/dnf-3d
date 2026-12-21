@@ -12,9 +12,82 @@ import {ai,dangers} from './tactics.js'
 const zero={move:false,dir:PI,yaw:PI,hold:false,sprint:false}
 const blank=(x,y,z,yaw)=>({
  x,y,z,yaw,vx:0,vz:0,dy:0,air:0,radius:.363,act:null,inv:0,hurt:0,stiff:0,freeze:0,armor:false,burn:0,death:0,
- stride:0,walk:0,ready:0,loft:null,volley:null,streetPose:0,shoulder:0,dash:0,gripCd:0,run:0,slide:0,flash:0,blocked:0,grounded:1,slow:0,charged:0,ward:0,wardTime:0,notes:0,noteTime:0,resound:null
+ stride:0,walk:0,ready:0,loft:null,volley:null,asheFork:null,streetPose:0,shoulder:0,dash:0,gripCd:0,run:0,slide:0,flash:0,blocked:0,grounded:1,slow:0,charged:0,ward:0,wardTime:0,notes:0,noteTime:0,resound:null
 })
 const reduce=(obj,dt,...keys)=>{for(let k of keys)if(obj[k]>0)obj[k]=max(0,obj[k]-dt)}
+function resolveAsheFork(b,u,shock){
+ const chain=b.leader||b,party=chain.party,p=b.p
+ const weight=b.leader?(b.local?.78:.38):party?.alive?(party.local?.855:.962):1
+ const m={i:-1,k:p.k,plunge:true,color:shock.color,yaw:u.yaw,hits:[]}
+ const h={clip:'slam',dmg:shock.dmg,radius:shock.radius,shape:'area',heavy:true,lift:shock.lift,push:1.4,smite:shock.smite}
+ let n=0,loud=false
+ for(const e of b.units){
+  if(e.death||e.retired||!e.hp||e.sparring&&e.inv>0)continue
+  if(dist(u,e)>shock.radius+e.radius||abs(e.y-u.y)>3.6||!b.w.sight(u,e))continue
+  const counter=e.act&&!e.act.done
+  const back=abs(diff(e.yaw,angle(e,u)))>2.33
+  const air=e.air>.178
+  const crit=Math.random()*100<p.stat.crit
+  let gain=shock.dmg
+  if(crit)gain*=1.62
+  if(counter)gain*=1.215
+  if(back)gain*=1.194
+  if(air)gain*=1.098*(wears(p,0)?1.18:1)
+  if(e.breakTime>0)gain*=1.25
+  if(e.phaseHold>0)gain*=.154
+  if(e.sparring&&e.armor)gain*=.48
+  if(p.lv<e.lv-2)gain*=clamp(1-(e.lv-p.lv-2)*.11,.43,1)
+  const dmg=max(1,round(p.stat.atk*gain*weight*rand(.933,1.081)))
+  let armor=e.armor||e.phaseHold>0
+  const smite=weight*shock.smite*1.64*(counter?1.18:1)*(wears(p,4)?1.25:1)
+  if(e.data.boss||e.elite)armor=!e.breakTime
+  if(armor&&!e.phaseHold&&!e.breakTime){
+   e.poise=max(0,e.poise-smite)
+   if(e.poise<=0){
+    if(e.act?.special&&!e.act.done){
+     e.chargeNext=false;b.fire('rupture',{u:e});e.breakTime=2.384
+    }else e.breakTime=e.data.boss?1.716:1.301
+    armor=e.armor=false;e.act=null;e.cd=e.breakTime+.317
+    if(wears(p,5)){
+     for(let i=0;i<u.cd.length;i++)u.cd[i]=max(0,u.cd[i]-2)
+     u.gripCd=max(0,u.gripCd-2);b.kindle(5)
+    }
+    b.fire('shatter',{u:e})
+   }
+  }
+  e.hp=max(0,e.hp-dmg);e.flash=.105;e.lastHit=0;e.aggro=6.66
+  if(!armor||e.hp===0){
+   e.act=null;e.hurt=.363;e.cd=max(e.cd,e.hurt+.061)
+   const nv=e.data.boss?.47:e.elite?.69:1,dir=angle(u,e)
+   e.vx=sin(dir)*h.push*nv;e.vz=cos(dir)*h.push*nv
+   if(!e.data.boss||e.breakTime>0){
+    const launch=shock.lift*(e.data.boss?.414:e.elite?.806:e.data.form==='hermit'?.841:e.data.form==='ox'?.891:1)
+    e.dy=air?clamp(max(launch,e.dy*.68),1,6.8):launch
+    e.bounce=false
+   }
+   if(e.hp<=0){
+    e.death=.001;e.frozen=0;e.breakTime=0;e.armor=false
+    e.dy=max(2.486,e.dy*.49);e.vx+=sin(dir)*1.633;e.vz+=cos(dir)*1.633
+   }
+  }
+  p.focus=clamp(p.focus+(n?.92:3.77)+(counter?1.41:0),0,100)
+  chain.combo++;chain.total++;chain.damage+=dmg;chain.comboTime=2.349;b.combat=chain.combat=3.717
+  if(b.party)b.helpTime=4.161
+  if(chain.combo%20===0&&wears(p,6)){
+   p.mp=min(p.stat.mp,p.mp+p.stat.mp*.05);p.focus=min(100,p.focus+5);b.kindle(6)
+  }
+  chain.style+=1+(air?.89:0)+(back?.7:0)+(crit?.36:0)+(counter?1.17:0)+.421
+  chain.p.peak=max(chain.p.peak,chain.combo)
+  b.fire('hit',{u:e,a:u,m,h,dmg,crit,counter,air,back,armor,extra:false,heavy:true,n,combo:chain.combo})
+  if(!e.hp)b.fire('kill',{u:e,a:u,m,h})
+  loud||=crit;n++
+ }
+ if(n>0){
+  chain.stop=max(chain.stop,.058*(b.leader?(b.local?.68:.247):1))
+  b.fire('impact',{a:u,h,m,n,crit:loud,impact:u})
+ }
+ b.fire('asheFork',{a:u,radius:shock.radius,color:shock.color,count:n})
+}
 function drift(b,u,dt){
  if(u.air>0||u.dy){
   u.grounded=0
@@ -29,6 +102,11 @@ function drift(b,u,dt){
    if(u!==b.a&&u.dy< -6&&u.bounce){u.dy*= -.317;u.bounce=false}
    else{u.dy=0;u.grounded=1}
    u.air=0
+   if(u===b.a&&u.asheFork){
+    const shock=u.asheFork;u.asheFork=null
+    u.dy=0;u.grounded=1
+    if(!u.death)resolveAsheFork(b,u,shock)
+   }
   }
  }
  if(u.vx||u.vz){
@@ -160,7 +238,7 @@ export class Battle{
    if(a.dashCd>0||a.air>1.317&&a.airHit||a.hurt>.171)return false
    if(q?.bound)release(q)
    breakFlight(a)
-   a.act=null;a.hurt=0
+   a.act=null;a.hurt=0;a.asheFork=null
    let h=dir??(c.move?c.dir:a.yaw+PI)
    a.dashYaw=h;a.yaw=h;a.dash=dashSeconds;a.dashCd=1.314;a.inv=.307;a.ready=1;a.dashDist=0
    a.rushLeft=a.air===0&&a.dy===0?followTime:0
@@ -232,7 +310,8 @@ export class Battle{
   }
   if(air){
    a.airHit=true
-   if(id===3||meleeClass(p.k)&&normal)a.dy=min(a.dy,-2.113)
+   if(m.plunge){a.dy=min(a.dy,-10.8);a.asheFork=m.shockwave}
+   else if(id===3||meleeClass(p.k)&&normal)a.dy=min(a.dy,-2.113)
    else a.dy=max(a.dy,1.3)
   }
   this.grace=0
@@ -497,7 +576,7 @@ export class Battle{
    n++
   }
   if(n>0&&!h.echo){
-   chain.stop=max(chain.stop,clamp((h.heavy?.072:.037)+(m.timed?.012:0)+(p.k===4?(h.heavy?.019:.006):0)+(loud?.012:0)+(n>2?.008:0)-(p.k===2?.013:0)-(m.i>3&&!h.heavy?.017:0),.011,.101)*(this.leader?(this.local?.68:.247):1))
+   chain.stop=max(chain.stop,clamp((h.heavy?.072:.037)+(m.timed?.012:0)+(h.drawSword?.018:m.fiveFold&&h.heavy?.012:0)+(p.k===4?(h.heavy?.019:.006):0)+(loud?.012:0)+(n>2?.008:0)-(p.k===2?.013:0)-(m.i>3&&!h.heavy?.017:0),.011,.112)*(this.leader?(this.local?.68:.247):1))
    this.fire('impact',{a,h,m,n,crit:loud,impact:impact||targets[0]})
   }
  }
@@ -527,7 +606,7 @@ export class Battle{
   if(!a.armor){
    let yaw=e.drive?e.yaw:angle(e.swell?e:u,a)
    breakFlight(a)
-   a.act=null;a.rushLeft=0;a.hurt=clamp(.171+e.dmg*.048,.168,.318);a.chain=0
+   a.act=null;a.rushLeft=0;a.asheFork=null;a.hurt=clamp(.171+e.dmg*.048,.168,.318);a.chain=0
    a.vx=sin(yaw)*e.push;a.vz=cos(yaw)*e.push
    if(e.dy)a.dy=e.dy
    if(e.slow)a.slow=e.slow
@@ -541,7 +620,7 @@ export class Battle{
    this.fire('mend',{a,value})
   }
   if(!p.hp){
-   a.act=null;a.death=.01
+   a.act=null;a.asheFork=null;a.death=.01
    this.fire('down',{a,e})
   }
  }

@@ -86,7 +86,7 @@ export function updateDisplay(h){
  if(info.foe!==target){
   const u=target
   info.foe=u
-  info.innerHTML=(woodBadge(u.data.artCode,48)||monsterFace(u.data.id,48))+'<section><b><small>'+(u.elite?'精英':u.data.artCode&&u.data.form==='gob'?'哥布林':group[u.data.form]||'魔物')+'</small> Lv.'+u.lv+'　'+u.data.name+'</b>'+readout+'</section>'
+  info.innerHTML=(woodBadge(u.data.artCode,48)||monsterFace(u.data.id,48))+'<section><b><small>'+(u.elite?(window.localLibrary?.leaves?'绿名怪':'精英'):u.data.artCode&&u.data.form==='gob'?'哥布林':group[u.data.form]||'魔物')+'</small> Lv.'+u.lv+'　'+u.data.name+'</b>'+readout+'</section>'
  }
  paintLife(info.querySelector('.boss-life'),target,target.elite?2:1)
  info.style.opacity=1-clamp(target.death*1.986)

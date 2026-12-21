@@ -89,6 +89,16 @@ export class Effects{
     this.lens.recoil(.046,.083)
     break
    }
+   case 'asheFork':{
+    const point=roots(a)
+    this.wave(point,x.color,x.radius,1.35,.34)
+    d.sparks(a.x,a.y+.18,a.z,x.color,22,1.35)
+    d.cloud(a.x,a.y,a.z,14,1.85)
+    this.light(point,x.color,.95)
+    this.lens.recoil(.058,.12)
+    if(this.flames)this.flames.add('quake',point,x.radius*1.9,x.radius*1.75,.42,{floor:true,alpha:1.05,col:x.color})
+    break
+   }
    case 'land':
     if(u===b.a)u.landing=.18
     if(x.v>4&&dist(u,b.a)<18)d.cloud(u.x,u.y,u.z,5,.771)
@@ -209,6 +219,16 @@ export class Effects{
     if(m.i===2&&(!this.flames||k!==0)){
      if(!h.pull)this.wave(v,c,4.219)
      this.add('pull',.382,{v,c,r:h.radius})
+    }
+    if(h.drawSword){
+     const q=roots(a)
+     this.wave(q,c,h.radius,1.65,.32)
+     this.add('arc',.26,{v:center(a),c,r:h.radius*.78,yaw:a.yaw,tilt:.04,flip:1,heavy:true,k,skill:true})
+     this.add('arc',.24,{v:center(a),c:0xffffff,r:h.radius*.78,yaw:a.yaw+PI,tilt:-.04,flip:-1,heavy:true,k,skill:true})
+     d.sparks(a.x,a.y+1.05,a.z,0xc8f6ff,34,1.65)
+     this.light(center(a),0x8beeff,1.35)
+     this.lens.recoil(.092,.18)
+     break
     }
     if(m.i===3||m.i>=4&&h.final&&m.art!=='flurry'){
      if(!impact)v=V(a.x+sin(a.yaw)*1.86,a.y+.06,a.z+cos(a.yaw)*1.86)

@@ -1,4 +1,4 @@
-import {keepsakes,skillName,unlock,keys,rarity,jobName,statLabels,slotNames,bonus,slotsIcons,power,mpCost,cdFor,skillDescs,consumables} from './book.js'
+import {keepsakes,skillName,unlock,keys,rankColor,jobName,statLabels,slotNames,bonus,slotsIcons,power,mpCost,cdFor,skillDescs,consumables} from './book.js'
 import {displayCommand} from './commands.js'
 import {artFor} from './arts.js'
 import {adjective,potionInfo} from './campaign.js'
@@ -66,7 +66,7 @@ export function gearIcon(e,k,size=46){
  const sheet=e.tier===3?'loot':e.slot?'armors':'weapons'
  const block=e.relic==null&&(e.slot||k===0)?motif('pack'+e.slot,e.tier,size):''
  const body=block||(!e.slot&&k===4?atlas('bellart',8+e.tier,size):e.relic==null?atlas(sheet,pic,size):jewelIcon(e.relic,size))
- return '<span class="item-pic rank'+e.tier+'" style="--q:'+rarity[e.tier]+'">'+body+(e.plus?'<b>+'+e.plus+'</b>':'')+(e.pin?'<em>◆</em>':'')+'</span>'
+ return '<span class="item-pic rank'+e.tier+'" style="--q:'+rankColor(e.tier)+'">'+body+(e.plus?'<b>+'+e.plus+'</b>':'')+(e.pin?'<em>◆</em>':'')+'</span>'
 }
 export function inscription(e){
  const r=keepsakes[e?.relic]
@@ -74,7 +74,7 @@ export function inscription(e){
  return '<p class="inscription"><b>◆ '+r.title+'</b>　'+r.text+'</p>'
 }
 export function label(e){
- return e?'<b style="color:'+rarity[e.tier]+'">'+esc(adjective(e))+'</b>':'<span class="dim">未装备</span>'
+ return e?'<b style="color:'+rankColor(e.tier)+'">'+esc(adjective(e))+'</b>':'<span class="dim">未装备</span>'
 }
 export const corners='<u class="corner tl"></u><u class="corner tr"></u><u class="corner bl"></u><u class="corner br"></u>'
 export const act=(key,label,cls='',more='')=>'<button type="button" class="btn '+cls+'" data-do="'+key+'" '+more+'>'+label+'</button>'
@@ -98,6 +98,10 @@ export function skillsTip(p,i,touch=false){
  let learned=p.skill[i]
  let costs=i===4?'斗志 60':mpCost[i]+' MP'
  let desc=i===5?(p.job?artFor(p)[1]+' 施放时无敌。':'完成转职后解锁专属秘技。'):skillDescs[p.k][i]
+ if(p.k===0&&p.job===1&&globalThis.localLibrary?.blade){
+  if(i===1)desc='剑魂专属：化三段斩为高速五段连续突刺斩，末段挑空敌人，可强制中断衔接技能。'
+  if(i===3)desc='剑魂招牌技：短暂蓄势后挥出大范围环形剑光斩击周围所有敌人，强力破甲并造成剧烈顿帧。'
+ }
  if(p.k===4&&i===0)desc+=' 命中三拍蓄满钟音，接技能可震伤敌人并治疗自己和附近的伙伴。'
  return '<strong>'+keycap(touch?i+1:keys[i])+' '+skillName(p,i)+'</strong>　'+(learned?'Lv.'+learned:'Lv.'+unlock[i]+' 学习')+'<p>'+desc+'</p><div class="cyan">'+costs+'　冷却 '+cdFor(p,i).toFixed(1)+' 秒</div>'+(i&&!touch?'<div class="gesture-tip">指令　<b>'+displayCommand(i)+'</b>　冷却 −8%</div>':'')
 }
@@ -115,7 +119,7 @@ export function rewardText(q){
  if(q.to)a.push('至少升至 '+q.to+' 级')
  if(q.gold)a.push('金币 ×'+q.gold)
  if(q.ore)a.push('矿石 ×'+q.ore)
- if(q.gear)a.push('<b style="color:'+rarity[q.gear[1]]+'">'+['普通','精良','稀有','远古','传说'][q.gear[1]]+slotNames[q.gear[0]]+'</b>')
+ if(q.gear)a.push('<b style="color:'+rankColor(q.gear[1])+'">'+['普通','精良','稀有','远古','传说'][q.gear[1]]+slotNames[q.gear[0]]+'</b>')
  if(q.pots)a.push('药剂补给')
  return a.join('　')
 }

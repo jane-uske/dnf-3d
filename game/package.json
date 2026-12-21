@@ -23,7 +23,10 @@
     "test:cards": "node grove-cards-test.mjs",
     "test:images": "node grove-audit.mjs",
     "test:raid": "node build.mjs && node wake-raid.mjs",
-    "test:album": "node build.mjs && node local-media.mjs"
+    "test:album": "node build.mjs && node local-media.mjs",
+    "test:classic60": "node classic60-audit.mjs",
+    "test:blademaster": "node blade-master-test.mjs",
+    "test:cloud": "node parcel-test.mjs && node warning-test.mjs && node throws-test.mjs && node rush-test.mjs && node rush-frame.mjs && node curio-test.mjs && node tide-test.mjs && node air-scan.mjs && node sky-test.mjs && node gym-logic.mjs && node wake-cancel.mjs && node wake-restore.mjs && node grove-test.mjs && node classic60-audit.mjs && node blade-master-test.mjs"
   },
   "dependencies": {
     "three": "0.180.0"
